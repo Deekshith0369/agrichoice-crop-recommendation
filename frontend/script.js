@@ -273,7 +273,7 @@ function t(key) {
   return (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
 }
 
-// --- DOM Elements (Exact Match to index.html) ---
+// --- DOM Elements ---
 const cropSearchInput = document.getElementById("cropSearchInput");
 const settingsBtn = document.getElementById("settingsBtn");
 const settingsOverlay = document.getElementById("settingsOverlay");
@@ -281,7 +281,6 @@ const closeSettingsBtn = document.getElementById("closeSettingsBtn");
 const langSelect = document.getElementById("langSelect");
 const settingsUserName = document.getElementById("settingsUserName");
 const settingsUserEmail = document.getElementById("settingsUserEmail");
-const switchAccountBtn = document.getElementById("switchAccountBtn");
 const settingsLogoutBtn = document.getElementById("settingsLogoutBtn");
 
 const historyBtn = document.getElementById("historyBtn");
@@ -324,8 +323,8 @@ async function checkAuth() {
       window.location.href = "/login.html";
       return;
     }
-    if (settingsUserName) settingsUserName.textContent = data.user.name || "Demo Farmer";
-    if (settingsUserEmail) settingsUserEmail.textContent = data.user.email || "";
+    if (settingsUserName) settingsUserName.textContent = data.name || "Demo Farmer";
+    if (settingsUserEmail) settingsUserEmail.textContent = data.email || "";
   } catch (err) {
     console.warn("Auth check skipped:", err);
   }
@@ -491,16 +490,24 @@ document.querySelectorAll(".preset-chip").forEach((btn) => {
 
 // --- Render Crop Card ---
 function createCropCardHTML(crop, isResult = false) {
-  const badgeHTML = isResult
-    ? `<span class="match-badge">${crop.match_percentage}${t("matchSuffix")}</span>`
+  const matchScore = crop.score ?? crop.match_percentage ?? "";
+  const statusText = crop.suitability_level || crop.status || "";
+  const reasonText = crop.why_it_fits || crop.reason || "";
+  const imageUrl = crop.image_url || crop.image || "";
+  const tempRange = crop.ideal_temp || crop.temp_range || "-";
+  const rainRange = crop.rain_range || crop.rainfall_range || "-";
+  const tipText = crop.farming_tip || crop.tip || "";
+
+  const badgeHTML = isResult && matchScore !== ""
+    ? `<span class="match-badge">${matchScore}${t("matchSuffix")}</span>`
     : "";
 
-  const statusHTML = isResult && crop.status
-    ? `<span class="status-pill">${crop.status}</span>`
+  const statusHTML = isResult && statusText
+    ? `<span class="status-pill">${statusText}</span>`
     : "";
 
-  const reasonHTML = isResult && crop.reason
-    ? `<p class="crop-reason">${crop.reason}</p>`
+  const reasonHTML = isResult && reasonText
+    ? `<p class="crop-reason">${reasonText}</p>`
     : "";
 
   const guidelinesList = (crop.guidelines || [])
@@ -519,7 +526,7 @@ function createCropCardHTML(crop, isResult = false) {
   return `
     <article class="crop-card">
       <div class="crop-img-wrap">
-        <img src="${crop.image}" alt="${crop.name}" loading="lazy" />
+        <img src="${imageUrl}" alt="${crop.name}" loading="lazy" />
         ${badgeHTML}
       </div>
       <div class="crop-body">
@@ -531,14 +538,14 @@ function createCropCardHTML(crop, isResult = false) {
 
         <div class="crop-stats">
           <div><span>${t("durationLabel")}</span><strong>${crop.duration || "-"}</strong></div>
-          <div><span>${t("tempLabel")}</span><strong>${crop.temp_range || "-"}</strong></div>
-          <div><span>${t("rainLabel")}</span><strong>${crop.rainfall_range || "-"}</strong></div>
+          <div><span>${t("tempLabel")}</span><strong>${tempRange}</strong></div>
+          <div><span>${t("rainLabel")}</span><strong>${rainRange}</strong></div>
           <div><span>${t("phLabel")}</span><strong>${crop.ph_range || "-"}</strong></div>
         </div>
 
         <div class="crop-meta-box">
           <p><strong>${t("fertilizerLabel")}:</strong> ${crop.fertilizer || ""}</p>
-          <p><strong>${t("tipLabel")}:</strong> ${crop.tip || ""}</p>
+          <p><strong>${t("tipLabel")}:</strong> ${tipText}</p>
         </div>
 
         <details class="guidelines-box" ${isResult ? "open" : ""}>
@@ -556,14 +563,14 @@ function createCropCardHTML(crop, isResult = false) {
 async function loadEncyclopedia() {
   if (!encyclopediaGrid) return;
   try {
-    const res = await fetch(`${API_BASE}/api/crops?lang=${encodeURIComponent(currentLang)}`);
+    const res = await fetch(`${API_BASE}/crops?lang=${encodeURIComponent(currentLang)}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const crops = data.crops || [];
     encyclopediaGrid.innerHTML = crops.map((c) => createCropCardHTML(c, false)).join("");
   } catch (err) {
     console.error("Failed to load 20 crops:", err);
-    encyclopediaGrid.innerHTML = `<p class="subtitle">Unable to load crops right now. Please make sure the latest backend/app.py is deployed.</p>`;
+    encyclopediaGrid.innerHTML = `<p class="subtitle">Unable to load crops right now. Please try refreshing.</p>`;
   }
 }
 
@@ -701,7 +708,7 @@ if (chatForm && chatInput) {
     chatInput.value = "";
 
     try {
-      const res = await fetch(`${API_BASE}/api/chat`, {
+      const res = await fetch(`${API_BASE}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: msg, lang: currentLang })
