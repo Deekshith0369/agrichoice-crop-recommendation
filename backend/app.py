@@ -238,11 +238,11 @@ UI_TEXT = {
 }
 
 RESOURCE_LABELS = {
-    "en": {"video": "Video Guide", "research": "Scientific Report", "wiki": "Wikipedia"},
-    "kn": {"video": "ವೀಡಿಯೊ ಮಾರ್ಗದರ್ಶಿ", "research": "ವಿಜ್ಞಾನ ವರದಿ", "wiki": "ವಿಕಿಪೀಡಿಯಾ"},
-    "hi": {"video": "वीडियो गाइड", "research": "वैज्ञानिक रिपोर्ट", "wiki": "विकिपीडिया"},
-    "ta": {"video": "வீடியோ வழிகாட்டி", "research": "அறிவியல் அறிக்கை", "wiki": "விக்கிப்பீடியா"},
-    "te": {"video": "వీడియో గైడ్", "research": "శాస్త్రీయ నివేదిక", "wiki": "వికీపీడియా"},
+    "en": {"video": "Video Guide", "research": "Scientific Guide (ICAR/FAO)", "wiki": "More Information"},
+    "kn": {"video": "ವೀಡಿಯೊ ಮಾರ್ಗದರ್ಶಿ", "research": "ವಿಜ್ಞಾನ ಮಾರ್ಗದರ್ಶಿ (ICAR/FAO)", "wiki": "ಹೆಚ್ಚಿನ ಮಾಹಿತಿ"},
+    "hi": {"video": "वीडियो गाइड", "research": "वैज्ञानिक गाइड (ICAR/FAO)", "wiki": "अधिक जानकारी"},
+    "ta": {"video": "வீடியோ வழிகாட்டி", "research": "அறிவியல் வழிகாட்டி (ICAR/FAO)", "wiki": "மேலும் தகவல்"},
+    "te": {"video": "వీడియో గైడ్", "research": "శాస్త్రీయ గైడ్ (ICAR/FAO)", "wiki": "మరింత సమాచారం"},
 }
 
 CROP_RESOURCES = {
@@ -2052,12 +2052,15 @@ def offline_crop_reply(user_message, lang):
             overview = crop["overview"].get(lang, crop["overview"]["en"])
             fert = crop["fertilizer"].get(lang, crop["fertilizer"]["en"])
             tip = crop["tip"].get(lang, crop["tip"]["en"])
+            res = CROP_RESOURCES.get(crop["name"], {})
+            research_url = res.get("research", crop["source_url"])
             return (
                 f"{crop['name']} ({crop['scientific_name']})\n"
                 f"{overview}\n\n"
                 f"• Rain: {crop['min_rain']}-{crop['max_rain']} mm | Temp: {crop['temp']} | pH: {crop['ph_range']}\n"
                 f"• {fert}\n"
-                f"• {tip}"
+                f"• {tip}\n"
+                f"• Scientific Guide: {research_url}"
             )
 
     t_off = OFFLINE_TEXT.get(lang, OFFLINE_TEXT["en"])
@@ -2115,13 +2118,25 @@ def login_user():
     email = str(data.get("email", "")).strip().lower()
     password = str(data.get("password", ""))
 
+    if not email or not password:
+        return jsonify({"error": "Please enter both your email and password."}), 400
+
     with sqlite3.connect(DB_PATH) as conn:
         row = conn.execute(
             "SELECT id, name, email, password_hash FROM users WHERE email = ?", (email,)
         ).fetchone()
 
-    if not row or not check_password_hash(row[3], password):
-        return jsonify({"error": "Invalid email or password."}), 401
+    if not row:
+        return jsonify({
+            "error": "No account found with this email. Please create an account first.",
+            "code": "USER_NOT_FOUND",
+        }), 404
+
+    if not check_password_hash(row[3], password):
+        return jsonify({
+            "error": "Incorrect password. Please enter your original password.",
+            "code": "WRONG_PASSWORD",
+        }), 401
 
     session["user_id"] = row[0]
     session["user_name"] = row[1]
@@ -2223,6 +2238,12 @@ def predict():
         season_label = terms.get(season, season)
         water_label = terms.get(water, water)
 
+        max_possible = 30.0 + 30.0 + 20.0 + 20.0
+        if temperature is not None:
+            max_possible += 10.0
+        if soil_ph is not None:
+            max_possible += 10.0
+
         scored_crops = []
         for crop in CROPS:
             score = 0.0
@@ -2230,33 +2251,33 @@ def predict():
             warnings = []
 
             if soil in crop["primary_soil"]:
-                score += 30
+                score += 30.0
                 reasons.append(txt["soil_ok"].format(soil=soil_label))
             elif soil in crop["secondary_soil"]:
-                score += 18
+                score += 18.0
                 reasons.append(txt["soil_sec"].format(soil=soil_label))
             else:
-                score -= 10
+                score -= 10.0
                 warnings.append(txt["soil_bad"].format(soil=soil_label))
 
             if season in crop["primary_season"]:
-                score += 30
+                score += 30.0
                 reasons.append(txt["season_ok"].format(season=season_label))
             elif season in crop["secondary_season"]:
-                score += 18
+                score += 18.0
                 reasons.append(txt["season_sec"].format(season=season_label))
             else:
-                score -= 15
+                score -= 15.0
                 warnings.append(txt["season_bad"].format(season=season_label))
 
             if water in crop["primary_water"]:
-                score += 20
+                score += 20.0
                 reasons.append(txt["water_ok"].format(water=water_label))
             elif water in crop["secondary_water"]:
-                score += 10
+                score += 10.0
                 reasons.append(txt["water_sec"].format(water=water_label))
             else:
-                score -= 15
+                score -= 15.0
                 warnings.append(txt["water_bad"].format(water=water_label))
 
             if crop["min_rain"] <= rainfall <= crop["max_rain"]:
@@ -2273,21 +2294,30 @@ def predict():
 
             if temperature is not None:
                 if crop["min_temp"] <= temperature <= crop["max_temp"]:
-                    score += 8.0
+                    ideal_t = (crop["min_temp"] + crop["max_temp"]) / 2.0
+                    half_t = max((crop["max_temp"] - crop["min_temp"]) / 2.0, 1.0)
+                    t_score = 10.0 - (abs(temperature - ideal_t) / half_t) * 4.0
+                    score += max(6.0, t_score)
                     reasons.append(txt["temp_ok"].format(temp=temperature, min_t=crop["min_temp"], max_t=crop["max_temp"]))
                 else:
-                    score -= 10.0
+                    t_dist = crop["min_temp"] - temperature if temperature < crop["min_temp"] else temperature - crop["max_temp"]
+                    score -= min(12.0, (t_dist / 5.0) * 6.0)
                     warnings.append(txt["temp_bad"].format(temp=temperature, min_t=crop["min_temp"], max_t=crop["max_temp"]))
 
             if soil_ph is not None:
                 if crop["min_ph"] <= soil_ph <= crop["max_ph"]:
-                    score += 7.0
+                    ideal_p = (crop["min_ph"] + crop["max_ph"]) / 2.0
+                    half_p = max((crop["max_ph"] - crop["min_ph"]) / 2.0, 0.25)
+                    p_score = 10.0 - (abs(soil_ph - ideal_p) / half_p) * 4.0
+                    score += max(6.0, p_score)
                     reasons.append(txt["ph_ok"].format(ph=soil_ph, min_p=crop["min_ph"], max_p=crop["max_ph"]))
                 else:
-                    score -= 8.0
+                    p_dist = crop["min_ph"] - soil_ph if soil_ph < crop["min_ph"] else soil_ph - crop["max_ph"]
+                    score -= min(10.0, (p_dist / 0.5) * 4.0)
                     warnings.append(txt["ph_bad"].format(ph=soil_ph, min_p=crop["min_ph"], max_p=crop["max_ph"]))
 
-            final_percentage = round(max(5.0, min(100.0, score)), 1)
+            normalized = (score / max_possible) * 100.0
+            final_percentage = round(max(5.0, min(99.5, normalized)), 1)
 
             if final_percentage >= 80:
                 suitability_level = txt["high"]
@@ -2362,7 +2392,7 @@ def chat():
             farm_summary = ", ".join(context_parts) if context_parts else "Not specified yet"
             system_prompt = (
                 f"You are AgriChoice AI, a helpful Indian agronomy assistant. "
-                f"Always reply in {LANG_NAMES[lang]} using clear, practical farming advice for Indian farmers. "
+                f"Always reply in {LANG_NAMES[lang]} using clear, practical, scientifically accurate farming advice for Indian farmers (referencing ICAR/FAO/TNAU guidelines where relevant, without inventing fake numbers or names). "
                 f"Keep answers concise (3-6 sentences or short bullet points). "
                 f"User's current farm inputs: {farm_summary}."
             )
