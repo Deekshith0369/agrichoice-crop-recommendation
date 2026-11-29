@@ -34,130 +34,57 @@
             gap: 12px;
             margin-bottom: 22px;
         }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            color: #193824;
-        }
+        .brand { display: flex; align-items: center; gap: 10px; color: #193824; }
         .brand-mark {
-            width: 40px;
-            height: 40px;
-            display: grid;
-            place-items: center;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2d5a3c, #193824);
-            color: #c4e173;
+            width: 40px; height: 40px; display: grid; place-items: center;
+            border-radius: 12px; background: linear-gradient(135deg, #2d5a3c, #193824); color: #c4e173;
         }
-        .brand strong {
-            font-family: Fraunces, Georgia, serif;
-            font-size: 20px;
-            display: block;
-            line-height: 1.1;
-        }
-        .brand small {
-            font-size: 11px;
-            color: #5c6b61;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
+        .brand strong { font-family: Fraunces, Georgia, serif; font-size: 20px; display: block; line-height: 1.1; }
+        .brand small { font-size: 11px; color: #5c6b61; font-weight: 600; text-transform: uppercase; }
         select {
-            height: 34px;
-            padding: 0 10px;
-            border: 1px solid #dfe7db;
-            border-radius: 999px;
-            background: #e9f2e6;
-            color: #193824;
-            font: 700 13px/1 inherit;
-            cursor: pointer;
+            height: 34px; padding: 0 10px; border: 1px solid #dfe7db; border-radius: 999px;
+            background: #e9f2e6; color: #193824; font: 700 13px/1 inherit; cursor: pointer;
         }
         .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6px;
-            padding: 4px;
-            border-radius: 12px;
-            background: #f3f7f0;
-            margin-bottom: 20px;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px;
+            border-radius: 12px; background: #f3f7f0; margin-bottom: 20px;
         }
         .tab-btn {
-            height: 38px;
-            border: 0;
-            border-radius: 9px;
-            background: transparent;
-            color: #5c6b61;
-            font: 700 13.5px/1 inherit;
-            cursor: pointer;
+            height: 38px; border: 0; border-radius: 9px; background: transparent;
+            color: #5c6b61; font: 700 13.5px/1 inherit; cursor: pointer;
         }
-        .tab-btn.active {
-            background: #ffffff;
-            color: #193824;
-            box-shadow: 0 2px 8px rgba(25, 56, 36, 0.08);
-        }
-        h1 {
-            margin: 0 0 6px;
-            font-family: Fraunces, Georgia, serif;
-            font-size: 24px;
-            color: #193824;
-        }
-        .subtitle {
-            margin: 0 0 20px;
-            font-size: 13.5px;
-            color: #5c6b61;
-        }
+        .tab-btn.active { background: #ffffff; color: #193824; box-shadow: 0 2px 8px rgba(25, 56, 36, 0.08); }
+        h1 { margin: 0 0 6px; font-family: Fraunces, Georgia, serif; font-size: 24px; color: #193824; }
+        .subtitle { margin: 0 0 20px; font-size: 13.5px; color: #5c6b61; }
         .field { margin-bottom: 14px; }
-        .field label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 13px;
-            font-weight: 700;
-            color: #193824;
-        }
+        .field label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 700; color: #193824; }
         .field input {
-            width: 100%;
-            height: 44px;
-            padding: 0 12px;
-            border: 1px solid #dfe7db;
-            border-radius: 10px;
-            font: 500 14px/1 inherit;
-            outline: none;
+            width: 100%; height: 44px; padding: 0 12px; border: 1px solid #dfe7db;
+            border-radius: 10px; font: 500 14px/1 inherit; outline: none;
         }
-        .field input:focus {
-            border-color: #2d5a3c;
-            box-shadow: 0 0 0 3px rgba(196, 225, 115, 0.35);
+        .field input:focus { border-color: #2d5a3c; box-shadow: 0 0 0 3px rgba(196, 225, 115, 0.35); }
+        .pwd-wrap { position: relative; }
+        .pwd-wrap input { padding-right: 64px; }
+        .toggle-pwd {
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            border: 0; background: #e9f2e6; color: #193824; border-radius: 6px;
+            padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer;
         }
         .submit-btn {
-            width: 100%;
-            height: 46px;
-            margin-top: 6px;
-            border: 0;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #2d5a3c, #193824);
-            color: #ffffff;
-            font: 700 15px/1 inherit;
-            cursor: pointer;
+            width: 100%; height: 46px; margin-top: 6px; border: 0; border-radius: 10px;
+            background: linear-gradient(135deg, #2d5a3c, #193824); color: #ffffff;
+            font: 700 15px/1 inherit; cursor: pointer;
         }
         .submit-btn:disabled { opacity: 0.7; cursor: wait; }
         .msg {
-            margin-top: 14px;
-            padding: 10px 12px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 600;
-            text-align: center;
-            display: none;
+            margin-top: 14px; padding: 10px 12px; border-radius: 10px;
+            font-size: 13px; font-weight: 600; text-align: center; display: none;
         }
         .msg.error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
         .msg.ok { display: block; background: #ecfdf3; color: #166534; border: 1px solid #bbf7d0; }
         .demo-hint {
-            margin-top: 16px;
-            padding: 10px 12px;
-            border-radius: 10px;
-            background: #f8faf6;
-            border: 1px dashed #c9d6c3;
-            font-size: 12px;
-            color: #5c6b61;
-            text-align: center;
+            margin-top: 16px; padding: 10px 12px; border-radius: 10px;
+            background: #f8faf6; border: 1px dashed #c9d6c3; font-size: 12px; color: #5c6b61; text-align: center;
         }
         .hidden { display: none; }
     </style>
@@ -193,7 +120,7 @@
         </div>
 
         <h1 id="authHeading">Welcome back</h1>
-        <p class="subtitle" id="authSub">Sign in to open the AgriChoice crop assistant.</p>
+        <p class="subtitle" id="authSub">Sign in with your Gmail and password to open AgriChoice.</p>
 
         <form id="authForm">
             <div class="field hidden" id="nameField">
@@ -202,13 +129,16 @@
             </div>
 
             <div class="field">
-                <label for="emailInput" id="emailLabel">Email</label>
-                <input type="email" id="emailInput" placeholder="farmer@agrichoice.in" required>
+                <label for="emailInput" id="emailLabel">Email (Gmail)</label>
+                <input type="email" id="emailInput" placeholder="you@gmail.com" required>
             </div>
 
             <div class="field">
                 <label for="passwordInput" id="passwordLabel">Password</label>
-                <input type="password" id="passwordInput" placeholder="Enter password" minlength="6" required>
+                <div class="pwd-wrap">
+                    <input type="password" id="passwordInput" placeholder="Enter your password" minlength="6" required>
+                    <button type="button" id="togglePwdBtn" class="toggle-pwd">Show</button>
+                </div>
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn">Sign In</button>
@@ -216,6 +146,7 @@
         </form>
 
         <div class="demo-hint" id="demoHint">
+            New user? Click <strong>Create Account</strong> to use your own Gmail &amp; password.<br>
             Demo account: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>
         </div>
     </main>
@@ -230,11 +161,11 @@
         })();
 
         const AUTH_I18N = {
-            en: { loginTab: "Sign In", regTab: "Create Account", loginH: "Welcome back", regH: "Create your account", loginSub: "Sign in to open the AgriChoice crop assistant.", regSub: "Register to access crop recommendations & AI chat.", name: "Full Name", email: "Email", pass: "Password", wait: "Please wait...", demo: "Demo account: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
-            kn: { loginTab: "ಲಾಗಿನ್", regTab: "ಹೊಸ ಖಾತೆ", loginH: "ಸ್ವಾಗತ", regH: "ಹೊಸ ಖಾತೆ ರಚಿಸಿ", loginSub: "ಬೆಳೆ ಶಿಫಾರಸು ಮತ್ತು AI ಸಹಾಯಕ ಬಳಸಲು ಲಾಗಿನ್ ಆಗಿ.", regSub: "ಬೆಳೆ ಶಿಫಾರಸು ಪಡೆಯಲು ನೋಂದಾಯಿಸಿ.", name: "ಪೂರ್ಣ ಹೆಸರು", email: "ಇಮೇಲ್", pass: "ಪಾಸ್‌ವರ್ಡ್", wait: "ದಯವಿಟ್ಟು ಕಾಯಿರಿ...", demo: "ಡೆಮೊ ಖಾತೆ: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
-            hi: { loginTab: "लॉगिन", regTab: "नया खाता", loginH: "वापसी पर स्वागत है", regH: "नया खाता बनाएं", loginSub: "फसल अनुशंसा और AI चैट के लिए साइन इन करें।", regSub: "फसल सुझाव पाने के लिए पंजीकरण करें।", name: "पूरा नाम", email: "ईमेल", pass: "पासवर्ड", wait: "कृपया प्रतीक्षा करें...", demo: "डेमो खाता: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
-            ta: { loginTab: "உள்நுழைக", regTab: "புதிய கணக்கு", loginH: "நல்வரவு", regH: "கணக்கை உருவாக்கவும்", loginSub: "பயிர் பரிந்துரை மற்றும் AI உதவியாளருக்கு உள்நுழையவும்.", regSub: "பயிர் பரிந்துரை பெற பதிவு செய்யவும்.", name: "முழு பெயர்", email: "மின்னஞ்சல்", pass: "கடவுச்சொல்", wait: "காத்திருக்கவும்...", demo: "டெமோ கணக்கு: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
-            te: { loginTab: "లాగిన్", regTab: "కొత్త ఖాతా", loginH: "స్వాగతం", regH: "ఖాతా సృష్టించండి", loginSub: "పంట సిఫార్సు మరియు AI చాట్ కోసం సైన్ ఇన్ చేయండి.", regSub: "పంట సూచనల కోసం నమోదు చేసుకోండి.", name: "పూర్తి పేరు", email: "ఇమెయిల్", pass: "పాస్‌వర్డ్", wait: "దయచేసి వేచి ఉండండి...", demo: "డెమో ఖాతా: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" }
+            en: { loginTab: "Sign In", regTab: "Create Account", loginH: "Welcome back", regH: "Create your account", loginSub: "Sign in with your Gmail and password to open AgriChoice.", regSub: "Register with your Gmail & original password.", name: "Full Name", email: "Email (Gmail)", pass: "Password", wait: "Please wait...", demo: "New user? Click <strong>Create Account</strong> to use your own Gmail &amp; password.<br>Demo: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
+            kn: { loginTab: "ಲಾಗಿನ್", regTab: "ಹೊಸ ಖಾತೆ", loginH: "ಸ್ವಾಗತ", regH: "ಹೊಸ ಖಾತೆ ರಚಿಸಿ", loginSub: "ನಿಮ್ಮ Gmail ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಬಳಸಿ ಲಾಗಿನ್ ಆಗಿ.", regSub: "ನಿಮ್ಮ Gmail ಮತ್ತು ಸ್ವಂತ ಪಾಸ್‌ವರ್ಡ್‌ನೊಂದಿಗೆ ನೋಂದಾಯಿಸಿ.", name: "ಪೂರ್ಣ ಹೆಸರು", email: "ಇಮೇಲ್ (Gmail)", pass: "ಪಾಸ್‌ವರ್ಡ್", wait: "ದಯವಿಟ್ಟು ಕಾಯಿರಿ...", demo: "ಹೊಸಬರೇ? ನಿಮ್ಮ Gmail ಬಳಸಲು <strong>ಹೊಸ ಖಾತೆ</strong> ಕ್ಲಿಕ್ ಮಾಡಿ.<br>ಡೆಮೊ: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
+            hi: { loginTab: "लॉगिन", regTab: "नया खाता", loginH: "वापसी पर स्वागत है", regH: "नया खाता बनाएं", loginSub: "अपने Gmail और पासवर्ड से साइन इन करें।", regSub: "अपने Gmail और पासवर्ड के साथ पंजीकरण करें।", name: "पूरा नाम", email: "ईमेल (Gmail)", pass: "पासवर्ड", wait: "कृपया प्रतीक्षा करें...", demo: "नए उपयोगकर्ता? अपना Gmail उपयोग करने के लिए <strong>नया खाता</strong> पर क्लिक करें।<br>डेमो: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
+            ta: { loginTab: "உள்நுழைக", regTab: "புதிய கணக்கு", loginH: "நல்வரவு", regH: "கணக்கை உருவாக்கவும்", loginSub: "உங்கள் Gmail மற்றும் கடவுச்சொல்லுடன் உள்நுழையவும்.", regSub: "உங்கள் Gmail மற்றும் கடவுச்சொல்லுடன் பதிவு செய்யவும்.", name: "முழு பெயர்", email: "மின்னஞ்சல் (Gmail)", pass: "கடவுச்சொல்", wait: "காத்திருக்கவும்...", demo: "புதிய பயனரா? உங்கள் Gmail பயன்படுத்த <strong>புதிய கணக்கு</strong> கிளிக் செய்யவும்.<br>டெமோ: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" },
+            te: { loginTab: "లాగిన్", regTab: "కొత్త ఖాతా", loginH: "స్వాగతం", regH: "ఖాతా సృష్టించండి", loginSub: "మీ Gmail మరియు పాస్‌వర్డ్‌తో సైన్ ఇన్ చేయండి.", regSub: "మీ Gmail మరియు పాస్‌వర్డ్‌తో నమోదు చేసుకోండి.", name: "పూర్తి పేరు", email: "ఇమెయిల్ (Gmail)", pass: "పాస్‌వర్డ్", wait: "దయచేసి వేచి ఉండండి...", demo: "కొత్తవారా? మీ Gmail వాడటానికి <strong>కొత్త ఖాతా</strong> క్లిక్ చేయండి.<br>డెమో: <strong>farmer@agrichoice.in</strong> / <strong>farmer123</strong>" }
         };
 
         let mode = 'login';
@@ -268,6 +199,13 @@
         document.getElementById('langSelect').addEventListener('change', (e) => {
             lang = e.target.value;
             applyLang();
+        });
+
+        document.getElementById('togglePwdBtn').addEventListener('click', function () {
+            const pwd = document.getElementById('passwordInput');
+            const isHidden = pwd.type === 'password';
+            pwd.type = isHidden ? 'text' : 'password';
+            this.textContent = isHidden ? 'Hide' : 'Show';
         });
 
         document.getElementById('authForm').addEventListener('submit', async (e) => {
