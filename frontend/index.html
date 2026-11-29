@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="AgriChoice — Real-world crop recommendation and agronomic encyclopedia powered by soil, season, rainfall, pH, and temperature.">
-    <title>AgriChoice — Crop Recommendation & Agronomy Guide</title>
+    <meta name="description" content="AgriChoice — Smart crop recommendation assistant powered by soil, season, rainfall, and water availability analysis.">
+    <title>AgriChoice — Crop Recommendation System</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -32,13 +32,6 @@
             </a>
 
             <div class="topbar-actions">
-                <button type="button" id="encyclopediaBtn" class="nav-pill-btn">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-                    </svg>
-                    <span id="encyclopediaLabel">Crop Guide</span>
-                </button>
-
                 <button type="button" id="historyBtn" class="history-btn" aria-haspopup="dialog">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
@@ -108,7 +101,7 @@
                     </div>
                     <div class="stat-divider" aria-hidden="true"></div>
                     <div class="stat-item">
-                        <strong>PH &amp; °C</strong>
+                        <strong>pH / °C</strong>
                         <span id="statGuidanceLabel">Precision scoring</span>
                     </div>
                 </div>
@@ -120,7 +113,7 @@
                         <span class="step">01</span>
                         <div>
                             <h2 id="formTitle">Tell us about your farm</h2>
-                            <p class="form-subtitle" id="formSubtitle">Enter soil, season, annual rainfall, and irrigation details</p>
+                            <p class="form-subtitle" id="formSubtitle">Enter soil, season, rainfall, and irrigation details</p>
                         </div>
                     </div>
                     <span class="status-dot"><i></i> <span id="statusText">Ready</span></span>
@@ -165,10 +158,10 @@
                                 <span class="rain-badge" id="rainTierBadge">0–5000 mm</span>
                             </div>
                             <div class="input-with-unit">
-                                <input type="number" min="0" max="5000" step="any" id="rainfall" placeholder="e.g. 850" required>
+                                <input type="number" min="0" max="5000" step="any" id="rainfall" placeholder="e.g. 1200" required>
                                 <span>mm</span>
                             </div>
-                            <input type="range" id="rainfallSlider" class="rain-slider" min="0" max="3000" step="50" value="850" aria-label="Quick rainfall selector">
+                            <input type="range" id="rainfallSlider" class="rain-slider" min="0" max="3000" step="50" value="1200" aria-label="Quick rainfall selector">
                         </div>
 
                         <div class="field">
@@ -179,22 +172,6 @@
                                 <option value="medium" id="optWaterMedium">Medium (Moderate Irrigation)</option>
                                 <option value="low" id="optWaterLow">Low (Rainfed / Dry)</option>
                             </select>
-                        </div>
-
-                        <div class="field">
-                            <label for="temperature" id="tempInputLabel">Avg temperature <small class="opt-tag">(Optional)</small></label>
-                            <div class="input-with-unit">
-                                <input type="number" min="-5" max="55" step="0.5" id="temperature" placeholder="e.g. 26">
-                                <span>°C</span>
-                            </div>
-                        </div>
-
-                        <div class="field">
-                            <label for="soil_ph" id="phInputLabel">Soil pH <small class="opt-tag">(Optional)</small></label>
-                            <div class="input-with-unit">
-                                <input type="number" min="3.0" max="10.0" step="0.1" id="soil_ph" placeholder="e.g. 6.5">
-                                <span>pH</span>
-                            </div>
                         </div>
                     </div>
 
@@ -214,20 +191,9 @@
             </section>
         </main>
 
-        <section id="encyclopediaSection" class="encyclopedia-section" aria-labelledby="encyclopediaHeading">
-            <div class="encyclopedia-header">
-                <div>
-                    <span class="eyebrow">CROP ENCYCLOPEDIA &amp; GUIDELINES</span>
-                    <h2 id="encyclopediaHeading">Complete Crop Cultivation Profiles</h2>
-                    <p>Explore real-world climate, soil pH, NPK nutrition, research guides, and stage-by-stage cultivation practices for all 10 crops.</p>
-                </div>
-            </div>
-            <div id="encyclopediaGrid" class="encyclopedia-grid"></div>
-        </section>
-
         <footer>
             <span id="footerText">AgriChoice • Smart crop planning</span>
-            <span class="footer-meta" id="footerMeta">Agronomic ranges grounded in FAO, ICAR, TNAU, and Wikipedia references; verify with local soil testing.</span>
+            <span class="footer-meta" id="footerMeta">Suitability scores are advisory; verify with local soil testing.</span>
         </footer>
 
         <div id="historyOverlay" class="history-overlay" hidden>
@@ -249,6 +215,35 @@
             </section>
         </div>
     </div>
+
+    <button type="button" id="chatToggleBtn" class="chat-fab" aria-label="Open AgriChoice AI Chat" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span id="chatFabLabel">Ask AI</span>
+    </button>
+
+    <section id="chatWidget" class="chat-widget" hidden aria-label="AgriChoice AI Assistant">
+        <div class="chat-header">
+            <div>
+                <strong id="chatTitle">AgriChoice AI</strong>
+                <small id="chatSubtitle">Farming & crop assistant</small>
+            </div>
+            <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="Close chat">×</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-quick-row" id="chatQuickRow">
+            <button type="button" class="chat-quick-btn" data-q-idx="0">Best fertilizer?</button>
+            <button type="button" class="chat-quick-btn" data-q-idx="1">Pest control tips</button>
+        </div>
+
+        <form id="chatForm" class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Ask about crops, soil, pests..." autocomplete="off" required>
+            <button type="submit" id="chatSendBtn">Send</button>
+        </form>
+    </section>
 
     <script src="script.js"></script>
 </body>
