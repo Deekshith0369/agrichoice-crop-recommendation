@@ -25,9 +25,12 @@
         <input
           type="search"
           id="cropSearchInput"
-          placeholder="Search for your suitable crop..."
+          placeholder="Search for your suitable crop or open 6-parameter finder..."
           autocomplete="off"
         />
+        <button type="button" id="openFinderBtn" class="finder-trigger-btn">
+          6-Param Finder
+        </button>
       </div>
 
       <div class="topbar-actions">
@@ -48,14 +51,16 @@
   </header>
 
   <main class="container">
-    <section class="card form-card">
-      <div class="card-header">
+    <!-- 6-Parameter Finder (Opens when clicking the Search Bar or 6-Param Finder button) -->
+    <section id="finderSection" class="card form-card" hidden>
+      <div class="card-header finder-head">
         <div>
           <h1 id="formTitle">6-Parameter Crop Suitability Finder</h1>
           <p id="formSubtitle" class="subtitle">
             Enter your soil, season, rainfall, water, temperature, and soil pH / °C to calculate the top 3 suitable crops.
           </p>
         </div>
+        <button type="button" id="closeFinderBtn" class="icon-close" aria-label="Close Finder">✕</button>
       </div>
 
       <div class="presets-bar">
@@ -155,6 +160,7 @@
       </form>
     </section>
 
+    <!-- Top 3 Recommendations -->
     <section id="resultsSection" class="results-section" hidden>
       <div class="section-head">
         <div>
@@ -167,17 +173,62 @@
       <div id="resultsGrid" class="crops-grid"></div>
     </section>
 
+    <!-- 20 Available Crops Directory -->
     <section id="encyclopediaSection" class="encyclopedia-section">
       <div class="section-head">
         <div>
-          <h2 id="encyclopediaTitle">All-India 20 Crops Directory</h2>
+          <h2 id="encyclopediaTitle">20 Available Crops (All-India Directory)</h2>
           <p id="encyclopediaSubtitle" class="subtitle">
-            Browse verified climate ranges, cultivation steps, and scientific ICAR/FAO guides.
+            Browse verified climate ranges, cultivation steps, and scientific ICAR/FAO guides. Click the search bar above to open the 6-parameter finder.
           </p>
         </div>
-        <span id="encyclopediaCount" class="count-pill">20 Crops</span>
+        <span id="encyclopediaCount" class="count-pill">20 Crops Available</span>
       </div>
       <div id="encyclopediaGrid" class="crops-grid"></div>
+    </section>
+
+    <!-- Real Scientist & Farmer Helpline Contacts -->
+    <section id="scientistSection" class="card scientist-section">
+      <div class="section-head">
+        <div>
+          <h2 id="scientistTitle">Real Scientist & Farmer Helpline Contacts</h2>
+          <p id="scientistSubtitle" class="subtitle">
+            Verified official contacts from ICAR (Indian Council of Agricultural Research) and the Government of India Kisan Call Centre.
+          </p>
+        </div>
+      </div>
+      <div class="scientist-grid">
+        <article class="scientist-card">
+          <h3>Kisan Call Centre (Govt. of India)</h3>
+          <p class="sci-role">22 Local Languages • 6:00 AM – 10:00 PM Daily</p>
+          <p class="sci-detail"><strong>Toll-Free Helpline:</strong> <a href="tel:18001801551">1800-180-1551</a></p>
+          <p class="sci-detail"><strong>Website:</strong> <a href="https://www.dackkms.gov.in/account/aboutus.aspx" target="_blank" rel="noopener noreferrer">dackkms.gov.in</a></p>
+        </article>
+
+        <article class="scientist-card">
+          <h3>Dr. D.K. Yadav</h3>
+          <p class="sci-role">Deputy Director General (Crop Science), ICAR</p>
+          <p class="sci-detail"><strong>Phone:</strong> <a href="tel:+911123382545">+91-11-23382545</a></p>
+          <p class="sci-detail"><strong>Email:</strong> <a href="mailto:ddgcs.icar@nic.in">ddgcs.icar@nic.in</a></p>
+          <p class="sci-detail"><strong>Office:</strong> <a href="https://www.icar.org.in/en/contact-us" target="_blank" rel="noopener noreferrer">Krishi Bhavan, New Delhi</a></p>
+        </article>
+
+        <article class="scientist-card">
+          <h3>Dr. Sanjay Kumar Singh</h3>
+          <p class="sci-role">Deputy Director General (Horticultural Science), ICAR</p>
+          <p class="sci-detail"><strong>Phone:</strong> <a href="tel:+911125842068">+91-11-25842068</a></p>
+          <p class="sci-detail"><strong>Email:</strong> <a href="mailto:ddghort@icar.org.in">ddghort@icar.org.in</a></p>
+          <p class="sci-detail"><strong>Office:</strong> <a href="https://www.icar.org.in/en/contact-us" target="_blank" rel="noopener noreferrer">Krishi Anusandhan Bhawan-II, New Delhi</a></p>
+        </article>
+
+        <article class="scientist-card">
+          <h3>Dr. A.K. Nayak</h3>
+          <p class="sci-role">Deputy Director General (Natural Resource Management), ICAR</p>
+          <p class="sci-detail"><strong>Phone:</strong> <a href="tel:+911125848364">+91-11-25848364</a></p>
+          <p class="sci-detail"><strong>Email:</strong> <a href="mailto:ddgnrm.icar@gmail.com">ddgnrm.icar@gmail.com</a></p>
+          <p class="sci-detail"><strong>Office:</strong> <a href="https://www.icar.org.in/en/contact-us" target="_blank" rel="noopener noreferrer">Krishi Anusandhan Bhawan-II, New Delhi</a></p>
+        </article>
+      </div>
     </section>
   </main>
 
@@ -199,10 +250,20 @@
             <option value="te">తెలుగు (Telugu)</option>
           </select>
         </div>
+
         <div class="settings-group account-box">
           <div class="account-label" id="accountLabel">Signed-in Account</div>
           <div id="settingsUserName" class="account-name">Demo Farmer</div>
           <div id="settingsUserEmail" class="account-email">farmer@agrichoice.in</div>
+        </div>
+
+        <div class="settings-actions">
+          <a href="/login.html" id="switchAccountBtn" class="nav-btn settings-link-btn">
+            🔑 Login / Sign In (Switch Account)
+          </a>
+          <button type="button" id="settingsLogoutBtn" class="nav-btn logout-btn">
+            ↪ Sign Out
+          </button>
         </div>
       </div>
     </div>

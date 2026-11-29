@@ -2,7 +2,8 @@ const API_BASE = "";
 
 const UI_LABELS = {
   en: {
-    searchPlaceholder: "Search for your suitable crop...",
+    searchPlaceholder: "Search for your suitable crop or open 6-parameter finder...",
+    openFinderBtn: "6-Param Finder",
     historyBtnLabel: "History",
     settingsBtnLabel: "Settings",
     logoutBtnLabel: "Sign Out",
@@ -21,11 +22,15 @@ const UI_LABELS = {
     submitBtn: "Find Top 3 Suitable Crops",
     resultsTitle: "Top 3 Recommended Crops",
     resultsSubtitle: "Calculated from your 6 field parameters using real agronomic ranges.",
-    encyclopediaTitle: "All-India 20 Crops Directory",
-    encyclopediaSubtitle: "Browse verified climate ranges, cultivation steps, and scientific ICAR/FAO guides.",
+    encyclopediaTitle: "20 Available Crops (All-India Directory)",
+    encyclopediaSubtitle: "Browse verified climate ranges, cultivation steps, and scientific ICAR/FAO guides. Click the search bar above to open the 6-parameter finder.",
+    scientistTitle: "Real Scientist & Farmer Helpline Contacts",
+    scientistSubtitle: "Verified official contacts from ICAR (Indian Council of Agricultural Research) and the Government of India Kisan Call Centre.",
     settingsTitle: "Settings & Account",
     langLabel: "Preferred Language",
     accountLabel: "Signed-in Account",
+    switchAccountBtn: "🔑 Login / Sign In (Switch Account)",
+    settingsLogoutBtn: "↪ Sign Out",
     historyTitle: "Recent Searches",
     chatFabLabel: "Ask AI",
     chatTitle: "AgriChoice AI Assistant",
@@ -44,7 +49,8 @@ const UI_LABELS = {
     welcomeBot: "Hello! Ask me about any of the 20 crops, fertilizers, pests, or irrigation.",
   },
   kn: {
-    searchPlaceholder: "ನಿಮಗೆ ಸೂಕ್ತವಾದ ಬೆಳೆಯನ್ನು ಹುಡುಕಿ...",
+    searchPlaceholder: "ಬೆಳೆ ಹುಡುಕಿ ಅಥವಾ 6-ಅಂಶಗಳ ಶೋಧಕ ತೆರೆಯಿರಿ...",
+    openFinderBtn: "6-ಅಂಶ ಶೋಧಕ",
     historyBtnLabel: "ಇತಿಹಾಸ",
     settingsBtnLabel: "ಸೆಟ್ಟಿಂಗ್ಸ್",
     logoutBtnLabel: "ಸೈನ್ ಔಟ್",
@@ -63,11 +69,15 @@ const UI_LABELS = {
     submitBtn: "ಟಾಪ್ 3 ಸೂಕ್ತ ಬೆಳೆಗಳನ್ನು ಹುಡುಕಿ",
     resultsTitle: "ಟಾಪ್ 3 ಶಿಫಾರಸು ಮಾಡಿದ ಬೆಳೆಗಳು",
     resultsSubtitle: "ನಿಮ್ಮ 6 ಕ್ಷೇತ್ರ ಅಂಶಗಳ ಆಧಾರದ ಮೇಲೆ ಲೆಕ್ಕಾಚಾರ ಮಾಡಲಾಗಿದೆ.",
-    encyclopediaTitle: "ಅಖಿಲ ಭಾರತ 20 ಬೆಳೆಗಳ ಕೈಪಿಡಿ",
+    encyclopediaTitle: "ಲಭ್ಯವಿರುವ 20 ಬೆಳೆಗಳು (ಅಖಿಲ ಭಾರತ ಕೈಪಿಡಿ)",
     encyclopediaSubtitle: "ಹವಾಮಾನ ವ್ಯಾಪ್ತಿ, ಕೃಷಿ ಹಂತಗಳು ಮತ್ತು ICAR/FAO ವೈಜ್ಞಾನಿಕ ಮಾರ್ಗದರ್ಶಿಗಳನ್ನು ನೋಡಿ.",
+    scientistTitle: "ವಿಜ್ಞಾನಿಗಳು ಮತ್ತು ರೈತ ಸಹಾಯವಾಣಿ ಸಂಪರ್ಕ",
+    scientistSubtitle: "ICAR ಮತ್ತು ಭಾರತ ಸರ್ಕಾರದ ಕಿಸಾನ್ ಕಾಲ್ ಸೆಂಟರ್ ಅಧಿಕೃತ ಸಂಪರ್ಕ ವಿವರಗಳು.",
     settingsTitle: "ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಖಾತೆ",
     langLabel: "ಭಾಷೆ ಆಯ್ಕೆ",
     accountLabel: "ಸೈನ್ ಇನ್ ಆದ ಖಾತೆ",
+    switchAccountBtn: "🔑 ಲಾಗಿನ್ / ಸೈನ್ ಇನ್ (ಖಾತೆ ಬದಲಿಸಿ)",
+    settingsLogoutBtn: "↪ ಸೈನ್ ಔಟ್",
     historyTitle: "ಇತ್ತೀಚಿನ ಹುಡುಕಾಟಗಳು",
     chatFabLabel: "AI ಕೇಳಿ",
     chatTitle: "AgriChoice AI ಸಹಾಯಕ",
@@ -86,7 +96,8 @@ const UI_LABELS = {
     welcomeBot: "ನಮಸ್ಕಾರ! 20 ಬೆಳೆಗಳು, ಗೊಬ್ಬರ, ಕೀಟ ಅಥವಾ ನೀರಾವರಿ ಬಗ್ಗೆ ಕೇಳಿ.",
   },
   hi: {
-    searchPlaceholder: "अपनी उपयुक्त फसल खोजें...",
+    searchPlaceholder: "फसल खोजें या 6-पैरामीटर खोजक खोलें...",
+    openFinderBtn: "6-पैरामीटर खोजक",
     historyBtnLabel: "इतिहास",
     settingsBtnLabel: "सेटिंग्स",
     logoutBtnLabel: "साइन आउट",
@@ -105,11 +116,15 @@ const UI_LABELS = {
     submitBtn: "शीर्ष 3 उपयुक्त फसलें खोजें",
     resultsTitle: "शीर्ष 3 अनुशंसित फसलें",
     resultsSubtitle: "आपके 6 खेत मानकों के आधार पर गणना की गई।",
-    encyclopediaTitle: "अखिल भारतीय 20 फसल निर्देशिका",
+    encyclopediaTitle: "उपलब्ध 20 फसलें (अखिल भारतीय निर्देशिका)",
     encyclopediaSubtitle: "जलवायु सीमा, खेती के चरण और वैज्ञानिक ICAR/FAO गाइड देखें।",
+    scientistTitle: "कृषि वैज्ञानिक एवं किसान हेल्पलाइन संपर्क",
+    scientistSubtitle: "ICAR और भारत सरकार के किसान कॉल सेंटर के आधिकारिक संपर्क।",
     settingsTitle: "सेटिंग्स और खाता",
     langLabel: "पसंदीदा भाषा",
     accountLabel: "साइन-इन खाता",
+    switchAccountBtn: "🔑 लॉगिन / साइन इन (खाता बदलें)",
+    settingsLogoutBtn: "↪ साइन आउट",
     historyTitle: "हाल की खोजें",
     chatFabLabel: "AI से पूछें",
     chatTitle: "AgriChoice AI सहायक",
@@ -128,7 +143,8 @@ const UI_LABELS = {
     welcomeBot: "नमस्ते! किसी भी 20 फसल, खाद, कीट या सिंचाई के बारे में पूछें।",
   },
   ta: {
-    searchPlaceholder: "உங்கள் பொருத்தமான பயிரைத் தேடுங்கள்...",
+    searchPlaceholder: "பயிரைத் தேடுங்கள் அல்லது 6-அளவுரு தேடலைத் திறக்கவும்...",
+    openFinderBtn: "6-அளவுரு தேடல்",
     historyBtnLabel: "வரலாறு",
     settingsBtnLabel: "அமைப்புகள்",
     logoutBtnLabel: "வெளியேறு",
@@ -147,11 +163,15 @@ const UI_LABELS = {
     submitBtn: "சிறந்த 3 பயிர்களைக் கண்டறியவும்",
     resultsTitle: "பரிந்துரைக்கப்பட்ட முதல் 3 பயிர்கள்",
     resultsSubtitle: "உங்கள் 6 வயல் அளவுருக்களின் அடிப்படையில் கணக்கிடப்பட்டது.",
-    encyclopediaTitle: "இந்திய 20 பயிர்கள் தொகுப்பு",
+    encyclopediaTitle: "கிடைக்கும் 20 பயிர்கள் (இந்திய தொகுப்பு)",
     encyclopediaSubtitle: "காலநிலை, சாகுபடி முறைகள் மற்றும் ICAR/FAO அறிவியல் வழிகாட்டிகள்.",
+    scientistTitle: "விஞ்ஞானிகள் & உழவர் உதவி மைய தொடர்புகள்",
+    scientistSubtitle: "ICAR மற்றும் இந்திய அரசின் கிசான் கால் சென்டர் அதிகாரப்பூர்வ தொடர்புகள்.",
     settingsTitle: "அமைப்புகள் & கணக்கு",
     langLabel: "மொழி",
     accountLabel: "உள்நுழைந்த கணக்கு",
+    switchAccountBtn: "🔑 உள்நுழைக / கணக்கு மாற்றுக",
+    settingsLogoutBtn: "↪ வெளியேறு",
     historyTitle: "சமீபத்திய தேடல்கள்",
     chatFabLabel: "AI கேள்",
     chatTitle: "AgriChoice AI உதவியாளர்",
@@ -170,7 +190,8 @@ const UI_LABELS = {
     welcomeBot: "வணக்கம்! 20 பயிர்கள், உரம், பூச்சி அல்லது நீர்ப்பாசனம் பற்றி கேளுங்கள்.",
   },
   te: {
-    searchPlaceholder: "మీకు అనువైన పంటను వెతకండి...",
+    searchPlaceholder: "పంటను వెతకండి లేదా 6-పారామీటర్ ఫైండర్ తెరవండి...",
+    openFinderBtn: "6-పారామీటర్ ఫైండర్",
     historyBtnLabel: "చరిత్ర",
     settingsBtnLabel: "సెట్టింగ్స్",
     logoutBtnLabel: "సైన్ అవుట్",
@@ -189,11 +210,15 @@ const UI_LABELS = {
     submitBtn: "టాప్ 3 పంటలను కనుగొనండి",
     resultsTitle: "టాప్ 3 సిఫార్సు చేయబడిన పంటలు",
     resultsSubtitle: "మీ 6 క్షేత్ర అంశాల ఆధారంగా లెక్కించబడింది.",
-    encyclopediaTitle: "అఖిల భారత 20 పంటల డైరెక్టరీ",
+    encyclopediaTitle: "అందుబాటులో ఉన్న 20 పంటలు (డైరెక్టరీ)",
     encyclopediaSubtitle: "వాతావరణ పరిధులు, సాగు దశలు మరియు ICAR/FAO శాస్త్రీయ గైడ్లు.",
+    scientistTitle: "శాస్త్రవేత్తలు & రైతు హెల్ప్‌లైన్ వివరాలు",
+    scientistSubtitle: "ICAR మరియు భారత ప్రభుత్వ కిసాన్ కాల్ సెంటర్ అధికారిక సంప్రదింపు వివరాలు.",
     settingsTitle: "సెట్టింగ్స్ & ఖాతా",
     langLabel: "భాష",
     accountLabel: "సైన్-ఇన్ ఖాతా",
+    switchAccountBtn: "🔑 లాగిన్ / సైన్ ఇన్ (ఖాతా మార్చండి)",
+    settingsLogoutBtn: "↪ సైన్ అవుట్",
     historyTitle: "ఇటీవలి శోధనలు",
     chatFabLabel: "AI అడగండి",
     chatTitle: "AgriChoice AI సహాయకుడు",
@@ -220,6 +245,9 @@ let chatHistory = [];
 
 const langSelect = document.getElementById("langSelect");
 const cropSearchInput = document.getElementById("cropSearchInput");
+const openFinderBtn = document.getElementById("openFinderBtn");
+const closeFinderBtn = document.getElementById("closeFinderBtn");
+const finderSection = document.getElementById("finderSection");
 const cropForm = document.getElementById("cropForm");
 const errorMsg = document.getElementById("errorMsg");
 const resultsSection = document.getElementById("resultsSection");
@@ -231,6 +259,7 @@ const settingsBtn = document.getElementById("settingsBtn");
 const settingsOverlay = document.getElementById("settingsOverlay");
 const closeSettingsBtn = document.getElementById("closeSettingsBtn");
 const logoutBtn = document.getElementById("logoutBtn");
+const settingsLogoutBtn = document.getElementById("settingsLogoutBtn");
 
 const historyBtn = document.getElementById("historyBtn");
 const historyOverlay = document.getElementById("historyOverlay");
@@ -244,6 +273,11 @@ const chatCloseBtn = document.getElementById("chatCloseBtn");
 const chatMessages = document.getElementById("chatMessages");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
+
+function openFinderPanel() {
+  finderSection.hidden = false;
+  finderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
 
 async function checkAuth() {
   try {
@@ -260,16 +294,22 @@ async function checkAuth() {
   }
 }
 
+async function performLogout() {
+  await fetch(`${API_BASE}/api/logout`, { method: "POST", credentials: "include" });
+  window.location.href = "/login.html";
+}
+
 function applyLanguageLabels(lang) {
   const t = UI_LABELS[lang] || UI_LABELS.en;
   const staticIds = [
-    "historyBtnLabel", "settingsBtnLabel", "logoutBtnLabel",
+    "openFinderBtn", "historyBtnLabel", "settingsBtnLabel", "logoutBtnLabel",
     "formTitle", "formSubtitle", "presetsLabel", "presetPaddy",
     "presetCotton", "presetMillet", "soilLabel", "seasonLabel",
     "rainLabel", "waterLabel", "tempLabel", "phLabel", "submitBtn",
     "resultsTitle", "resultsSubtitle", "encyclopediaTitle",
-    "encyclopediaSubtitle", "settingsTitle", "langLabel",
-    "accountLabel", "historyTitle", "chatFabLabel", "chatTitle",
+    "encyclopediaSubtitle", "scientistTitle", "scientistSubtitle",
+    "settingsTitle", "langLabel", "accountLabel", "switchAccountBtn",
+    "settingsLogoutBtn", "historyTitle", "chatFabLabel", "chatTitle",
     "chatSubtitle", "chatSendBtn",
   ];
   staticIds.forEach((id) => {
@@ -306,11 +346,9 @@ function buildCropCard(crop, isRecommendation = false) {
       ${isRecommendation ? `<span class="match-badge">${crop.score}${t.matchSuffix}</span>` : ""}
     </div>
     <div class="crop-body">
-      <div class="crop-title-row">
-        <div>
-          <h3 class="crop-name">${crop.name}</h3>
-          <div class="crop-sci">${crop.scientific_name}</div>
-        </div>
+      <div>
+        <h3 class="crop-name">${crop.name}</h3>
+        <div class="crop-sci">${crop.scientific_name}</div>
       </div>
       ${isRecommendation ? `<span class="suitability-pill ${suitClass}">${crop.suitability_level}</span>` : ""}
       ${isRecommendation && crop.why_it_fits ? `<p class="crop-reason">${crop.why_it_fits}</p>` : ""}
@@ -345,7 +383,7 @@ function renderEncyclopedia(filterText = "") {
       )
     : allCrops;
 
-  encyclopediaCount.textContent = `${filtered.length} Crops`;
+  encyclopediaCount.textContent = `${filtered.length} Crops Available`;
   encyclopediaGrid.innerHTML = "";
   if (!filtered.length) {
     encyclopediaGrid.innerHTML = `<p class="subtitle">${t.noCrops}</p>`;
@@ -391,6 +429,7 @@ function renderHistory() {
       <small>${item.time}</small>
     `;
     div.addEventListener("click", () => {
+      finderSection.hidden = false;
       document.getElementById("soilType").value = item.soil_type;
       document.getElementById("season").value = item.season;
       document.getElementById("rainfall").value = item.rainfall;
@@ -449,6 +488,24 @@ async function runPredict() {
   }
 }
 
+cropSearchInput.addEventListener("focus", () => {
+  finderSection.hidden = false;
+});
+cropSearchInput.addEventListener("input", () => {
+  renderEncyclopedia(cropSearchInput.value);
+});
+cropSearchInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    openFinderPanel();
+  }
+});
+
+openFinderBtn.addEventListener("click", openFinderPanel);
+closeFinderBtn.addEventListener("click", () => {
+  finderSection.hidden = true;
+});
+
 cropForm.addEventListener("submit", (e) => {
   e.preventDefault();
   runPredict();
@@ -481,17 +538,6 @@ document.querySelectorAll(".preset-chip").forEach((btn) => {
     }
     runPredict();
   });
-});
-
-cropSearchInput.addEventListener("input", () => {
-  renderEncyclopedia(cropSearchInput.value);
-});
-
-cropSearchInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    document.getElementById("encyclopediaSection").scrollIntoView({ behavior: "smooth" });
-  }
 });
 
 langSelect.value = currentLang;
@@ -530,10 +576,8 @@ historyOverlay.addEventListener("click", (e) => {
   if (e.target === historyOverlay) historyOverlay.hidden = true;
 });
 
-logoutBtn.addEventListener("click", async () => {
-  await fetch(`${API_BASE}/api/logout`, { method: "POST", credentials: "include" });
-  window.location.href = "/login.html";
-});
+logoutBtn.addEventListener("click", performLogout);
+settingsLogoutBtn.addEventListener("click", performLogout);
 
 function appendChatMessage(text, role) {
   const div = document.createElement("div");
