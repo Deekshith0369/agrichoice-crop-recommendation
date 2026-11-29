@@ -3,6 +3,8 @@ from flask_cors import CORS
 from pathlib import Path
 from urllib.parse import quote
 import math
+import os
+import requests
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
@@ -476,7 +478,7 @@ CROPS = [
                 "5. Harvest: Harvest when grain moisture drops below 14% and straw turns golden.",
             ],
             "kn": [
-                "1. ಬಿತ್ತನೆ: ನವೆಂಬರ್‌ನಲ್ಲಿ ಹೆಕ್ಟೇರ್‌ಗೆ 100-125 ಕೆಜಿ ಬೀಜವನ್ನು 20-22.5 ಸೆಂ.ಮೀ ಸಾಲಿನಲ್ಲಿ ಬಿತ್ತನೆ ಮಾಡಿ.",
+                "1. ಬಿತ್ತನೆ: ನವೆಂಬರ್ನಲ್ಲಿ ಹೆಕ್ಟೇರ್ಗೆ 100-125 ಕೆಜಿ ಬೀಜವನ್ನು 20-22.5 ಸೆಂ.ಮೀ ಸಾಲಿನಲ್ಲಿ ಬಿತ್ತನೆ ಮಾಡಿ.",
                 "2. ನೀರಾವರಿ: ಬಿತ್ತಿದ 21 ದಿನಕ್ಕೆ (CRI) ಮೊದಲ ನೀರು, ನಂತರ ತೆನೆ ಹಾಗೂ ಹಾಲು ತುಂಬುವ ಹಂತದಲ್ಲಿ ನೀರು ಕೊಡಿ.",
                 "3. ಕಳೆ ನಿರ್ವಹಣೆ: ಬಿತ್ತಿದ 30-35 ದಿನಗಳಲ್ಲಿ ಕಳೆಗಳನ್ನು ತೆಗೆಯಿರಿ.",
                 "4. ರೋಗ ನಿಗಾ: ಹಳದಿ ಮತ್ತು ಕಂದು ತುಕ್ಕು ರೋಗದ ಬಗ್ಗೆ ನಿಗಾ ವಹಿಸಿ.",
@@ -497,7 +499,7 @@ CROPS = [
                 "5. அறுவடை: தானியங்கள் காய்ந்து பொன்னிறமானதும் அறுவடை செய்யவும்.",
             ],
             "te": [
-                "1. విత్తడం: నవంబర్‌లో ఎకరాకు 100-125 కిలోల/హెక్టార్ విత్తనాన్ని 20-22.5 సెం.మీ వరుసల్లో విత్తండి.",
+                "1. విత్తడం: నవంబర్లో ఎకరాకు 100-125 కిలోల/హెక్టార్ విత్తనాన్ని 20-22.5 సెం.మీ వరుసల్లో విత్తండి.",
                 "2. నీటిపారుదల: విత్తిన 21 రోజులకు (CRI) మొదటి తడి, ఆపై పూత మరియు పాలు పోసుకునే దశలో నీరు ఇవ్వండి.",
                 "3. కలుపు నియంత్రణ: 30-35 రోజులలో కలుపును నివారించండి.",
                 "4. తెగుళ్ల పర్యవేక్షణ: కుంకుమ తెగులును గమనించి నిరోధక రకాలను వాడండి.",
@@ -980,7 +982,7 @@ CROPS = [
                 "1. వెడల్పు బోదెలు: నీరు నిలవకుండా వెడల్పు బోదెలపై 45x5 సెం.మీ దూరంలో విత్తండి.",
                 "2. విత్తన శుద్ధి: నత్రజని కోసం రైజోబియంతో విత్తన శుద్ధి చేయండి.",
                 "3. కలుపు నియంత్రణ: 20 నుండి 35 రోజుల మధ్య కలుపు తీయండి.",
-                "4. పురుగుల పర్యవేక్షణ: ఆకు తినే పురుగులు, గర్డిల్ బీటిల్‌ను గమనించండి.",
+                "4. పురుగుల పర్యవేక్షణ: ఆకు తినే పురుగులు, గర్డిల్ బీటిల్ను గమనించండి.",
                 "5. కోత: ఆకులు పసుపు రంగులోకి మారి రాలినప్పుడు కోయండి.",
             ],
         },
@@ -1037,7 +1039,7 @@ CROPS = [
             ],
             "kn": [
                 "1. ಬೀಜೋಪಚಾರ: ಬಾಡು ರೋಗ ತಡೆಯಲು ಟ್ರೈಕೋಡರ್ಮಾ ಮತ್ತು ರೈಜೋಬಿಯಂ ಲೇಪನ ಮಾಡಿ.",
-                "2. ಬಿತ್ತನೆ: ಅಕ್ಟೋಬರ್-ನವೆಂಬರ್‌ನಲ್ಲಿ 30x10 ಸೆಂ.ಮೀ ಅಂತರದಲ್ಲಿ ಬಿತ್ತಿ.",
+                "2. ಬಿತ್ತನೆ: ಅಕ್ಟೋಬರ್-ನವೆಂಬರ್ನಲ್ಲಿ 30x10 ಸೆಂ.ಮೀ ಅಂತರದಲ್ಲಿ ಬಿತ್ತಿ.",
                 "3. ಕುಡಿ ಚಿವುಟುವಿಕೆ: 30-35 ದಿನಗಳಲ್ಲಿ ಗಿಡದ ಮೇಲ್ಭಾಗದ ಕುಡಿ ಚಿವುಟಿ.",
                 "4. ಕಾಯಿಕೊರಕ ನಿಯಂತ್ರಣ: ಹಕ್ಕಿ ಕೂರುವ ಕಂಬಗಳು ಮತ್ತು ಮೋಹಕ ಬಲೆಗಳನ್ನು ಅಳವಡಿಸಿ.",
                 "5. ಕಟಾವು: ಕಾಯಿಗಳು ಕಂದು ಬಣ್ಣಕ್ಕೆ ತಿರುಗಿದಾಗ ಕಟಾವು ಮಾಡಿ.",
@@ -1058,7 +1060,7 @@ CROPS = [
             ],
             "te": [
                 "1. విత్తన శుద్ధి: ఎండు తెగులు నివారణకు ట్రైకోడెర్మా, రైజోబియంతో శుద్ధి చేయండి.",
-                "2. విత్తడం: అక్టోబర్-నవంబర్‌లో 30x10 సెం.మీ దూరంలో విత్తండి.",
+                "2. విత్తడం: అక్టోబర్-నవంబర్లో 30x10 సెం.మీ దూరంలో విత్తండి.",
                 "3. కొసలు తుంచడం: కొమ్మలు పెరిగేందుకు 30-35 రోజుల్లో కొసలు తుంచండి.",
                 "4. శనగపచ్చ పురుగు నియంత్రణ: పక్షి స్థావరాలు, ఫెరమోన్ ఎరలు అమర్చండి.",
                 "5. కోత: కాయలు ఎండి గోధుమ రంగులోకి మారినప్పుడు కోయండి.",
@@ -1182,10 +1184,10 @@ CROPS = [
         },
         "tip": {
             "en": "Timely sowing in October minimizes aphid attack; give two irrigations at pre-flowering and pod filling.",
-            "kn": "ಅಕ್ಟೋಬರ್‌ನಲ್ಲಿ ಸಕಾಲಕ್ಕೆ ಬಿತ್ತನೆ ಮಾಡಿದರೆ ಹೇನು ಬಾಧೆ ಕಡಿಮೆ; ಹೂವು ಮತ್ತು ಕಾಯಿ ಹಂತದಲ್ಲಿ ನೀರು ಕೊಡಿ.",
+            "kn": "ಅಕ್ಟೋಬರ್ನಲ್ಲಿ ಸಕಾಲಕ್ಕೆ ಬಿತ್ತನೆ ಮಾಡಿದರೆ ಹೇನು ಬಾಧೆ ಕಡಿಮೆ; ಹೂವು ಮತ್ತು ಕಾಯಿ ಹಂತದಲ್ಲಿ ನೀರು ಕೊಡಿ.",
             "hi": "अक्टूबर में समय पर बुवाई से माहू (चेपा) का प्रकोप कम होता है; फूल व फली अवस्था में सिंचाई करें।",
             "ta": "அக்டோபரில் சரியான நேரத்தில் விதைத்தால் அசுவினி தாக்குதல் குறையும்.",
-            "te": "అక్టోబర్‌లో సకాలంలో విత్తితే పేనుబంక బెడద తగ్గుతుంది; పూత, కాయ దశలో నీరు ఇవ్వండి.",
+            "te": "అక్టోబర్లో సకాలంలో విత్తితే పేనుబంక బెడద తగ్గుతుంది; పూత, కాయ దశలో నీరు ఇవ్వండి.",
         },
         "guidelines": {
             "en": [
@@ -1196,7 +1198,7 @@ CROPS = [
                 "5. Harvest: Harvest when 75-80% of siliquae (pods) turn yellow.",
             ],
             "kn": [
-                "1. ಬಿತ್ತನೆ: ನುಣ್ಣಗಿನ ಮಣ್ಣಿನಲ್ಲಿ ಹೆಕ್ಟೇರ್‌ಗೆ 4-5 ಕೆಜಿ ಬೀಜವನ್ನು 30-45 ಸೆಂ.ಮೀ ಸಾಲಿನಲ್ಲಿ ಬಿತ್ತಿ.",
+                "1. ಬಿತ್ತನೆ: ನುಣ್ಣಗಿನ ಮಣ್ಣಿನಲ್ಲಿ ಹೆಕ್ಟೇರ್ಗೆ 4-5 ಕೆಜಿ ಬೀಜವನ್ನು 30-45 ಸೆಂ.ಮೀ ಸಾಲಿನಲ್ಲಿ ಬಿತ್ತಿ.",
                 "2. ಸಸಿ ತೆಳುಗೊಳಿಸುವಿಕೆ: 15-20 ದಿನಗಳಲ್ಲಿ ಸಸಿಗಳ ನಡುವೆ 10-15 ಸೆಂ.ಮೀ ಅಂತರ ಕಾಪಾಡಿ.",
                 "3. ನೀರಾವರಿ: ಹೂ ಬಿಡುವ ಮುನ್ನ (30-35 ದಿನ) ಮತ್ತು ಕಾಯಿ ಕಟ್ಟುವಾಗ (60-70 ದಿನ) ನೀರು ಕೊಡಿ.",
                 "4. ಹೇನು ನಿಯಂತ್ರಣ: ಜನವರಿ-ಫೆಬ್ರವರಿಯಲ್ಲಿ ಹೇನು ಬಾಧೆಯನ್ನು ಗಮನಿಸಿ.",
@@ -1248,7 +1250,7 @@ CROPS = [
         "source_url": "https://en.wikipedia.org/wiki/Pigeon_pea",
         "overview": {
             "en": "Pigeon Pea (Tur / Arhar) is a deep-rooted Kharif pulse crop that fixes atmospheric nitrogen and withstands mid-season dry spells.",
-           "kn": "ತೊಗರಿ (Cajanus cajan) ಆಳವಾದ ಬೇರು ಹೊಂದಿರುವ ಪ್ರಮುಖ ಮುಂಗಾರು ದ್ವಿದಳ ಧಾನ್ಯವಾಗಿದ್ದು, ಬರವನ್ನು ತಡೆದುಕೊಳ್ಳುತ್ತದೆ.",
+            "kn": "ತೊಗರಿ (Cajanus cajan) ಆಳವಾದ ಬೇರು ಹೊಂದಿರುವ ಪ್ರಮುಖ ಮುಂಗಾರು ದ್ವಿದಳ ಧಾನ್ಯವಾಗಿದ್ದು, ಬರವನ್ನು ತಡೆದುಕೊಳ್ಳುತ್ತದೆ.",
             "hi": "अरहर / तुअर (Cajanus cajan) गहरी जड़ों वाली खरीफ दलहन फसल है, जो सूखे को सहन करती है और मिट्टी की उर्वरता बढ़ाती है।",
             "ta": "துவரை (Cajanus cajan) ஆழமான வேர்களைக் கொண்ட வறட்சி தாங்கும் முக்கிய கரீஃப் பயறுப் பயிராகும்.",
             "te": "కంది (Cajanus cajan) లోతైన వేర్లు కలిగి, కరువును తట్టుకునే ప్రధాన ఖరీఫ్ పప్పుధాన్య పంట.",
@@ -1458,7 +1460,7 @@ CROPS = [
             ],
             "te": [
                 "1. నాటు: 6-8 వారాల నారును 15x10 సెం.మీ దూరంలో నాటండి.",
-                "2. ఎత్తు మడులు: ఖరీఫ్‌లో కుళ్లు రాకుండా ఎత్తు మడులపై పెంచండి.",
+                "2. ఎత్తు మడులు: ఖరీఫ్లో కుళ్లు రాకుండా ఎత్తు మడులపై పెంచండి.",
                 "3. నీటిపారుదల: గడ్డ ఊరే సమయంలో క్రమంగా తేలికపాటి తడులు ఇవ్వండి.",
                 "4. పురుగు/తెగులు: తామరపురుగులు మరియు ఊదా మచ్చ తెగులును నివారించండి.",
                 "5. కోత: 50% కాండాలు వాలినప్పుడు తీసి 10-12 రోజులు నీడలో ఆరబెట్టండి.",
@@ -1541,7 +1543,7 @@ CROPS = [
                 "2. ఊతమివ్వడం: 25-30 రోజుల్లో వెదురు కర్రలు/వైర్లతో ఊతమివ్వండి.",
                 "3. డ్రిప్: సమానంగా నీరు ఇవ్వండి; తేమ హెచ్చుతగ్గుల వల్ల కాయలు పగులుతాయి.",
                 "4. పురుగు/తెగులు: తెల్లదోమ (ఆకుముడత) మరియు కాయ తొలుచు పురుగును గమనించండి.",
-                "5. కోత: దూరపు మార్కెట్‌కు దోరగా ఉన్నప్పుడు, స్థానికంగా పూర్తిగా పండినప్పుడు కోయండి.",
+                "5. కోత: దూరపు మార్కెట్కు దోరగా ఉన్నప్పుడు, స్థానికంగా పూర్తిగా పండినప్పుడు కోయండి.",
             ],
         },
     },
@@ -1596,7 +1598,7 @@ CROPS = [
                 "5. Harvest: Harvest when 80% of pods turn black.",
             ],
             "kn": [
-                "1. ಬಿತ್ತನೆ: ಹೆಕ್ಟೇರ್‌ಗೆ 15-20 ಕೆಜಿ ಬೀಜವನ್ನು 30x10 ಸೆಂ.ಮೀ ಅಂತರದಲ್ಲಿ ಬಿತ್ತಿ.",
+                "1. ಬಿತ್ತನೆ: ಹೆಕ್ಟೇರ್ಗೆ 15-20 ಕೆಜಿ ಬೀಜವನ್ನು 30x10 ಸೆಂ.ಮೀ ಅಂತರದಲ್ಲಿ ಬಿತ್ತಿ.",
                 "2. ಕಳೆ ತೆಗೆಯುವುದು: 20-25 ದಿನಗಳಲ್ಲಿ ಒಂದು ಬಾರಿ ಕಳೆ ತೆಗೆಯಿರಿ.",
                 "3. ನೀರಾವರಿ: ಬೇಸಿಗೆ ಬೆಳೆಗೆ ಹೂವು (25 ದಿನ) ಮತ್ತು ಕಾಯಿ ಹಂತದಲ್ಲಿ (40 ದಿನ) ನೀರು ಕೊಡಿ.",
                 "4. ರೋಗ ನಿಗಾ: ಹಳದಿ ನಂಜಾಣು ರೋಗ (YMV) ನಿರೋಧಕ ತಳಿಗಳನ್ನು ಬಳಸಿ.",
@@ -1818,7 +1820,7 @@ CROPS = [
             "kn": "ಇಳುವರಿ ಗುರಿಗೆ ಅನುಗುಣವಾಗಿ NPK (100:40:100 ಕೆಜಿ/ಹೆಕ್ಟೇರ್/ವರ್ಷ) ಅನ್ನು 4 ಹಂತಗಳಲ್ಲಿ ಜಿಂಕ್, ಬೋರಾನ್ ಜೊತೆ ನೀಡಿ.",
             "hi": "उपज लक्ष्य के अनुसार NPK (100:40:100 किग्रा/हेक्टेयर/वर्ष) को जिंक व बोरोन के साथ 4 भागों में दें।",
             "ta": "மகசூலுக்கு ஏற்ப NPK (100:40:100 கிலோ/எக்டர்/ஆண்டு) 4 பிரிவுகளாக துத்தநாகம், போரானுடன் இடவும்.",
-            "te": "దిగుబడి లక్ష్యాన్ని బట్టి NPK (100:40:100 కిలోలు/హెక్టార్/ఏడాది) జింక్, బోరాన్‌తో 4 దఫాలుగా వేయండి.",
+            "te": "దిగుబడి లక్ష్యాన్ని బట్టి NPK (100:40:100 కిలోలు/హెక్టార్/ఏడాది) జింక్, బోరాన్తో 4 దఫాలుగా వేయండి.",
         },
         "tip": {
             "en": "Maintain shade trees (Silver Oak / Albizia) and pluck only two leaves and a bud for premium quality.",
@@ -1884,7 +1886,8 @@ CROPS = [
         "duration": "Perennial (3-4 yrs to bear)",
         "temp": "18°C - 30°C",
         "ph_range": "5.5 - 6.5",
-        "image_url": "https://cdn.britannica.com/08/147408-050-3C8C9D64/arabica-coffee-cherries.jpg",        "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_India",
+        "image_url": "https://cdn.britannica.com/08/147408-050-3C8C9D64/arabica-coffee-cherries.jpg",
+        "source_url": "https://en.wikipedia.org/wiki/Coffee_production_in_India",
         "overview": {
             "en": "Coffee (Arabica & Robusta) is a shade-grown Western Ghats plantation crop thriving in rich forest-loam soils with distinct blossom and backing showers.",
             "kn": "ಕಾಫಿ (ಅರೇಬಿಕಾ ಮತ್ತು ರೋಬಸ್ಟಾ) ಪಶ್ಚಿಮ ಘಟ್ಟಗಳ ನೆರಳಿನಲ್ಲಿ ಫಲವತ್ತಾದ ಗೋಡು ಮಣ್ಣಿನಲ್ಲಿ ಬೆಳೆಯುವ ಪ್ರಮುಖ ತೋಟಗಾರಿಕೆ ಬೆಳೆಯಾಗಿದೆ.",
@@ -1904,7 +1907,7 @@ CROPS = [
             "kn": "ಮಾರ್ಚ್-ಏಪ್ರಿಲ್ ಹೂ ಮಳೆ ಬಹಳ ಮುಖ್ಯ; ಸರಿಯಾದ ನೆರಳು ನಿರ್ವಹಣೆಯಿಂದ ಬಿಳಿ ಕಾಂಡ ಕೊರಕ ತಡೆಯಿರಿ.",
             "hi": "मार्च-अप्रैल में फूल खिलने की वर्षा महत्वपूर्ण है; छाया प्रबंधन से सफेद तना छेदक को रोकें।",
             "ta": "மார்ச்-ஏப்ரல் பூ மழை அவசியம்; நிழல் மேலாண்மை மூலம் வெள்ளைத் தண்டு துளைப்பானைத் தடுக்கவும்.",
-            "te": "మార్చి-ఏప్రిల్‌లో పూత వర్షం ముఖ్యం; నీడ నియంత్రణతో తెల్ల కాండం తొలుచు పురుగును అరికట్టండి.",
+            "te": "మార్చి-ఏప్రిల్లో పూత వర్షం ముఖ్యం; నీడ నియంత్రణతో తెల్ల కాండం తొలుచు పురుగును అరికట్టండి.",
         },
         "guidelines": {
             "en": [
@@ -1945,6 +1948,97 @@ CROPS = [
         },
     },
 ]
+
+LANG_NAMES = {
+    "en": "English",
+    "kn": "Kannada",
+    "hi": "Hindi",
+    "ta": "Tamil",
+    "te": "Telugu",
+}
+
+CROP_ALIASES = {
+    "Rice (Paddy)": ["rice", "paddy", "ಭತ್ತ", "धान", "चावल", "நெல்", "వరి"],
+    "Wheat": ["wheat", "ಗೋಧಿ", "गेहूं", "கோதுமை", "గోధుమ"],
+    "Maize (Corn)": ["maize", "corn", "ಮೆಕ್ಕೆಜೋಳ", "ಮಕ್ಕೆಜೋಳ", "मक्का", "மக்காச்சோளம்", "మొక్కజొన్న"],
+    "Cotton": ["cotton", "ಹತ್ತಿ", "कपास", "பருத்தி", "పత్తి"],
+    "Sugarcane": ["sugarcane", "ಕಬ್ಬು", "गन्ना", "கரும்பு", "చెరకు"],
+    "Millets (Ragi / Bajra / Jowar)": ["millet", "millets", "ragi", "bajra", "jowar", "ಸಿರಿಧಾನ್ಯ", "ರಾಗಿ", "ಜೋಳ", "बाजरा", "रागी", "ज्वार", "சிறுதானிய", "ராகி", "చిరుధాన్యా", "రాగి"],
+    "Groundnut (Peanut)": ["groundnut", "peanut", "ಶೇಂಗಾ", "ನೆಲಗಡಲೆ", "मूंगफली", "நிலக்கடலை", "వేరుశనగ"],
+    "Soybean": ["soybean", "soya", "ಸೋಯಾ", "सोयाबीन", "சோயா", "సోయాబీన్"],
+    "Chickpea (Bengal Gram / Chana)": ["chickpea", "bengal gram", "chana", "ಕಡಲೆ", "चना", "கொண்டைக்கடலை", "శనగ"],
+    "Potato": ["potato", "ಆಲೂಗಡ್ಡೆ", "आलू", "உருளை", "బంగాళాదుంప"],
+    "Mustard (Rapeseed-Mustard)": ["mustard", "rapeseed", "ಸಾಸಿವೆ", "सरसों", "கடுகு", "ఆవాలు"],
+    "Pigeon Pea (Tur / Arhar)": ["pigeon pea", "tur", "arhar", "thogari", "togari", "ತೊಗರಿ", "अरहर", "तुअर", "துவரை", "కంది"],
+    "Sunflower": ["sunflower", "ಸೂರ್ಯಕಾಂತಿ", "सूरजमुखी", "சூரியகாந்தி", "పొద్దుతిరుగుడు"],
+    "Onion": ["onion", "ಈರುಳ್ಳಿ", "प्याज", "வெங்காயம்", "ఉల్లి"],
+    "Tomato": ["tomato", "ಟೊಮೆಟೊ", "ಟೊಮೇಟೊ", "टमाटर", "தக்காளி", "టమోటా"],
+    "Green Gram (Moong)": ["green gram", "moong", "mung", "ಹೆಸರು", "मूंग", "பாசிப்பயறு", "పెసర"],
+    "Banana": ["banana", "ಬಾಳೆ", "केला", "வாழை", "అరటి"],
+    "Coconut": ["coconut", "ತೆಂಗು", "नारियल", "தென்னை", "కొబ్బరి"],
+    "Tea": ["tea", "ಚಹಾ", "चाय", "தேயிலை", "తేయాకు"],
+    "Coffee": ["coffee", "ಕಾಫಿ", "कॉफी", "காபி", "కాఫీ"],
+}
+
+OFFLINE_TEXT = {
+    "en": {
+        "fert": "For balanced growth, combine well-rotted FYM/compost with recommended NPK splits, and test your soil pH before applying micronutrients like Zinc or Boron.",
+        "pest": "Use disease-free seeds, install yellow sticky or pheromone traps early, remove affected leaves, and avoid excess nitrogen which attracts sucking pests.",
+        "water": "Avoid waterlogging at seedling stage and prioritize irrigation at critical stages (flowering and grain/pod filling).",
+        "help": "Ask me about any of our 20 crops (e.g., Rice, Wheat, Ragi, Cotton, Thogari, Groundnut, Tomato, Banana, Coffee, Tea) or ask about fertilizer, pests, or irrigation!",
+    },
+    "kn": {
+        "fert": "ಉತ್ತಮ ಬೆಳವಣಿಗೆಗೆ ಕೊಟ್ಟಿಗೆ ಗೊಬ್ಬರದೊಂದಿಗೆ ಶಿಫಾರಸು ಮಾಡಿದ NPK ಗೊಬ್ಬರವನ್ನು ಹಂತಗಳಲ್ಲಿ ನೀಡಿ ಮತ್ತು ಮಣ್ಣು ಪರೀಕ್ಷೆ ಮಾಡಿಸಿ.",
+        "pest": "ರೋಗಮುಕ್ತ ಬೀಜ ಬಳಸಿ, ಅಂಟು ಬಲೆ ಅಥವಾ ಮೋಹಕ ಬಲೆಗಳನ್ನು ಅಳವಡಿಸಿ ಮತ್ತು ಅತಿಯಾದ ಯೂರಿಯಾ ಬಳಕೆಯನ್ನು ತಪ್ಪಿಸಿ.",
+        "water": "ಸಸಿ ಹಂತದಲ್ಲಿ ನೀರು ನಿಲ್ಲದಂತೆ ನೋಡಿ; ಹೂವು ಬಿಡುವ ಮತ್ತು ಕಾಳು ಕಟ್ಟುವ ಹಂತದಲ್ಲಿ ತಪ್ಪದೇ ನೀರು ಕೊಡಿ.",
+        "help": "ಭತ್ತ, ಗೋಧಿ, ರಾಗಿ, ತೊಗರಿ, ಹತ್ತಿ, ಶೇಂಗಾ, ಟೊಮೆಟೊ, ಬಾಳೆ, ತೆಂಗು, ಕಾಫಿ, ಚಹಾ ಮುಂತಾದ 20 ಬೆಳೆಗಳ ಬಗ್ಗೆ ಅಥವಾ ಗೊಬ್ಬರ, ಕೀಟ, ನೀರಾವರಿ ಬಗ್ಗೆ ಕೇಳಿ!",
+    },
+    "hi": {
+        "fert": "अच्छी उपज के लिए गोबर की खाद के साथ संतुलित NPK किस्तों में दें और मिट्टी की जांच के अनुसार सूक्ष्म पोषक तत्व डालें।",
+        "pest": "रोग-मुक्त बीज उपयोग करें, पीले चिपचिपे व फेरोमोन ट्रैप लगाएं और अधिक नाइट्रोजन डालने से बचें।",
+        "water": "शुरुआती अवस्था में जलभराव न होने दें तथा फूल और दाना भरते समय सिंचाई जरूर करें।",
+        "help": "धान, गेहूं, मक्का, कपास, गन्ना, मूंगफली, चना, आलू, सरसों, टमाटर आदि 20 फसलों या खाद, कीट और सिंचाई के बारे में पूछें!",
+    },
+    "ta": {
+        "fert": "நல்ல வளர்ச்சிக்கு தொழுவுரத்துடன் பரிந்துரைக்கப்பட்ட NPK உரத்தை பிரித்து இடவும்; மண் பரிசோதனை செய்து நுண்ணூட்டம் இடவும்.",
+        "pest": "நோயற்ற விதைகள், மஞ்சள் ஒட்டும் பொறி மற்றும் இனக்கவர்ச்சிப் பொறிகளைப் பயன்படுத்தி ஆரம்பத்திலேயே பூச்சிகளைக் கட்டுப்படுத்தவும்.",
+        "water": "ஆரம்ப நிலையில் நீர் தேங்காமல் பார்த்து, பூக்கும் மற்றும் காய் பிடிக்கும் பருவத்தில் நீர் பாய்ச்சவும்.",
+        "help": "நெல், கோதுமை, பருத்தி, கரும்பு, ராகி, நிலக்கடலை, தக்காளி, வாழை, தென்னை, காபி போன்ற 20 பயிர்கள் அல்லது உரம், பூச்சி பற்றி கேளுங்கள்!",
+    },
+    "te": {
+        "fert": "మంచి దిగుబడి కోసం పశువుల ఎరువుతో పాటు NPK ఎరువులను దఫాలుగా వేసి, నేల పరీక్ష ఆధారంగా సూక్ష్మపోషకాలు అందించండి.",
+        "pest": "ఆరోగ్యకరమైన విత్తనాలు వాడి, పసుపు అట్టలు మరియు ఫెరమోన్ ఎరలతో పురుగులను ముందే నియంత్రించండి.",
+        "water": "ప్రారంభ దశలో నీరు నిలవకుండా చూసి, పూత మరియు గింజ నిండే దశలో తగిన నీరు ఇవ్వండి.",
+        "help": "వరి, గోధుమ, మొక్కజొన్న, పత్తి, చెరకు, రాగి, వేరుశనగ, కంది, టమోటా, అరటి, కొబ్బరి, కాఫీ వంటి 20 పంటలు లేదా ఎరువులు, పురుగుల గురించి అడగండి!",
+    },
+}
+
+
+def offline_crop_reply(user_message, lang):
+    msg_lower = user_message.lower()
+    for crop in CROPS:
+        aliases = CROP_ALIASES.get(crop["name"], [crop["name"].lower()])
+        if any(alias in msg_lower for alias in aliases):
+            overview = crop["overview"].get(lang, crop["overview"]["en"])
+            fert = crop["fertilizer"].get(lang, crop["fertilizer"]["en"])
+            tip = crop["tip"].get(lang, crop["tip"]["en"])
+            return (
+                f"{crop['name']} ({crop['scientific_name']})\n"
+                f"{overview}\n\n"
+                f"• Rain: {crop['min_rain']}-{crop['max_rain']} mm | Temp: {crop['temp']} | pH: {crop['ph_range']}\n"
+                f"• {fert}\n"
+                f"• {tip}"
+            )
+
+    t_off = OFFLINE_TEXT.get(lang, OFFLINE_TEXT["en"])
+    if any(k in msg_lower for k in ["fert", "npk", "urea", "dap", "manure", "ಗೊಬ್ಬರ", "खाद", "उर्वरक", "உரம்", "ఎరువు"]):
+        return t_off["fert"]
+    if any(k in msg_lower for k in ["pest", "insect", "disease", "worm", "ಕೀಟ", "ರೋಗ", "कीट", "रोग", "பூச்சி", "நோய்", "పురుగు", "తెగులు"]):
+        return t_off["pest"]
+    if any(k in msg_lower for k in ["water", "rain", "irrigat", "ನೀರು", "ಮಳೆ", "पानी", "सिंचाई", "நீர்", "மழை", "నీరు", "వర్ష"]):
+        return t_off["water"]
+
+    return t_off["help"]
 
 
 @app.route("/")
@@ -2141,6 +2235,78 @@ def predict():
     except Exception:
         app.logger.exception("Unexpected error while generating crop recommendations")
         return jsonify({"error": "Unable to generate recommendations. Please try again."}), 500
+
+
+@app.route("/chat", methods=["POST"])
+def chat():
+    try:
+        data = request.get_json(silent=True) or {}
+        user_message = str(data.get("message", "")).strip()
+        lang = str(data.get("lang", "en")).strip().lower()
+        if lang not in LANG_NAMES:
+            lang = "en"
+
+        if not user_message:
+            return jsonify({"error": "Message cannot be empty."}), 400
+
+        farm_context = data.get("farm_context") or {}
+        history = data.get("history") or []
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+
+        if api_key:
+            context_parts = []
+            if farm_context.get("soil_type"):
+                context_parts.append(f"Soil: {farm_context['soil_type']}")
+            if farm_context.get("season"):
+                context_parts.append(f"Season: {farm_context['season']}")
+            if farm_context.get("rainfall") not in (None, ""):
+                context_parts.append(f"Rainfall: {farm_context['rainfall']} mm")
+            if farm_context.get("water_availability"):
+                context_parts.append(f"Water availability: {farm_context['water_availability']}")
+
+            farm_summary = ", ".join(context_parts) if context_parts else "Not specified yet"
+            system_prompt = (
+                f"You are AgriChoice AI, a helpful Indian agronomy assistant. "
+                f"Always reply in {LANG_NAMES[lang]} using clear, practical farming advice for Indian farmers. "
+                f"Keep answers concise (3-6 sentences or short bullet points). "
+                f"User's current farm inputs: {farm_summary}."
+            )
+
+            messages = [{"role": "system", "content": system_prompt}]
+            for item in history[-6:]:
+                role = item.get("role")
+                content = str(item.get("content", "")).strip()
+                if role in ("user", "assistant") and content:
+                    messages.append({"role": role, "content": content})
+            messages.append({"role": "user", "content": user_message})
+
+            try:
+                resp = requests.post(
+                    "https://api.openai.com/v1/chat/completions",
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
+                    },
+                    json={
+                        "model": "gpt-4o-mini",
+                        "messages": messages,
+                        "temperature": 0.5,
+                        "max_tokens": 450,
+                    },
+                    timeout=20,
+                )
+                if resp.ok:
+                    reply = resp.json()["choices"][0]["message"]["content"].strip()
+                    return jsonify({"reply": reply, "mode": "openai"})
+                app.logger.warning("OpenAI fallback triggered (%s)", resp.status_code)
+            except Exception as api_err:
+                app.logger.warning("OpenAI request failed, using offline fallback: %s", api_err)
+
+        return jsonify({"reply": offline_crop_reply(user_message, lang), "mode": "offline"})
+
+    except Exception:
+        app.logger.exception("Unexpected error in /chat")
+        return jsonify({"error": "Unable to get a response right now."}), 500
 
 
 if __name__ == "__main__":
