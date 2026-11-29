@@ -1,16 +1,45 @@
-from flask import Flask, request, jsonify, send_from_directory
+from flask import Flask, request, jsonify, send_from_directory, session
 from flask_cors import CORS
+from werkzeug.security import generate_password_hash, check_password_hash
 from pathlib import Path
 from urllib.parse import quote
+import json
 import math
 import os
-import json
+import sqlite3
 import urllib.request
 
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": "*"}})
+app.secret_key = os.environ.get("SECRET_KEY", "agrichoice-secret-key-change-in-prod")
+CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
+DB_PATH = Path(__file__).resolve().parent / "users.db"
+
+
+def init_db():
+    with sqlite3.connect(DB_PATH) as conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT UNIQUE NOT NULL,
+                password_hash TEXT NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+            """
+        )
+        cur = conn.execute("SELECT id FROM users WHERE email = ?", ("farmer@agrichoice.in",))
+        if cur.fetchone() is None:
+            conn.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+                ("Demo Farmer", "farmer@agrichoice.in", generate_password_hash("farmer123")),
+            )
+        conn.commit()
+
+
+init_db()
 
 TERM_NAMES = {
     "en": {
@@ -2044,12 +2073,77 @@ def offline_crop_reply(user_message, lang):
 
 @app.route("/")
 def serve_index():
+    if "user_id" not in session:
+        return send_from_directory(FRONTEND_DIR, "login.html")
     return send_from_directory(FRONTEND_DIR, "index.html")
 
 
 @app.route("/<path:filename>")
 def serve_static(filename):
     return send_from_directory(FRONTEND_DIR, filename)
+
+
+@app.route("/api/register", methods=["POST"])
+def register_user():
+    data = request.get_json(silent=True) or {}
+    name = str(data.get("name", "")).strip()
+    email = str(data.get("email", "")).strip().lower()
+    password = str(data.get("password", ""))
+
+    if not name or not email or len(password) < 6:
+        return jsonify({"error": "Enter your name, email, and a password (min 6 characters)."}), 400
+
+    try:
+        with sqlite3.connect(DB_PATH) as conn:
+            cur = conn.execute(
+                "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)",
+                (name, email, generate_password_hash(password)),
+            )
+            conn.commit()
+            user_id = cur.lastrowid
+        session["user_id"] = user_id
+        session["user_name"] = name
+        session["user_email"] = email
+        return jsonify({"message": "Account created!", "name": name, "email": email}), 201
+    except sqlite3.IntegrityError:
+        return jsonify({"error": "An account with this email already exists."}), 409
+
+
+@app.route("/api/login", methods=["POST"])
+def login_user():
+    data = request.get_json(silent=True) or {}
+    email = str(data.get("email", "")).strip().lower()
+    password = str(data.get("password", ""))
+
+    with sqlite3.connect(DB_PATH) as conn:
+        row = conn.execute(
+            "SELECT id, name, email, password_hash FROM users WHERE email = ?", (email,)
+        ).fetchone()
+
+    if not row or not check_password_hash(row[3], password):
+        return jsonify({"error": "Invalid email or password."}), 401
+
+    session["user_id"] = row[0]
+    session["user_name"] = row[1]
+    session["user_email"] = row[2]
+    return jsonify({"message": "Signed in!", "name": row[1], "email": row[2]})
+
+
+@app.route("/api/logout", methods=["POST"])
+def logout_user():
+    session.clear()
+    return jsonify({"message": "Signed out."})
+
+
+@app.route("/api/me", methods=["GET"])
+def current_user():
+    if "user_id" not in session:
+        return jsonify({"authenticated": False}), 401
+    return jsonify({
+        "authenticated": True,
+        "name": session.get("user_name", ""),
+        "email": session.get("user_email", ""),
+    })
 
 
 @app.route("/crops", methods=["GET"])
@@ -2280,6 +2374,7 @@ def chat():
                 if role in ("user", "assistant") and content:
                     messages.append({"role": role, "content": content})
             messages.append({"role": "user", "content": user_message})
+
             try:
                 req = urllib.request.Request(
                     "https://api.openai.com/v1/chat/completions",
@@ -2301,7 +2396,6 @@ def chat():
                     return jsonify({"reply": reply, "mode": "openai"})
             except Exception as api_err:
                 app.logger.warning("OpenAI request failed, using offline fallback: %s", api_err)
-
 
         return jsonify({"reply": offline_crop_reply(user_message, lang), "mode": "offline"})
 
