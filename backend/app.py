@@ -4,7 +4,8 @@ from pathlib import Path
 from urllib.parse import quote
 import math
 import os
-import requests
+import json
+import urllib.request
 
 app = Flask(__name__)
 CORS(app, resources={r"/*": {"origins": "*"}})
@@ -2279,28 +2280,28 @@ def chat():
                 if role in ("user", "assistant") and content:
                     messages.append({"role": role, "content": content})
             messages.append({"role": "user", "content": user_message})
-
             try:
-                resp = requests.post(
+                req = urllib.request.Request(
                     "https://api.openai.com/v1/chat/completions",
-                    headers={
-                        "Authorization": f"Bearer {api_key}",
-                        "Content-Type": "application/json",
-                    },
-                    json={
+                    data=json.dumps({
                         "model": "gpt-4o-mini",
                         "messages": messages,
                         "temperature": 0.5,
                         "max_tokens": 450,
+                    }).encode("utf-8"),
+                    headers={
+                        "Authorization": f"Bearer {api_key}",
+                        "Content-Type": "application/json",
                     },
-                    timeout=20,
+                    method="POST",
                 )
-                if resp.ok:
-                    reply = resp.json()["choices"][0]["message"]["content"].strip()
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    resp_data = json.loads(resp.read().decode("utf-8"))
+                    reply = resp_data["choices"][0]["message"]["content"].strip()
                     return jsonify({"reply": reply, "mode": "openai"})
-                app.logger.warning("OpenAI fallback triggered (%s)", resp.status_code)
             except Exception as api_err:
                 app.logger.warning("OpenAI request failed, using offline fallback: %s", api_err)
+
 
         return jsonify({"reply": offline_crop_reply(user_message, lang), "mode": "offline"})
 
