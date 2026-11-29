@@ -330,11 +330,11 @@ async function checkAuth() {
   }
 }
 
-// --- Open Finder from Search Bar (Hides 20 Crops, Keeps Only Scientist Section Below) ---
+// --- Open Finder from Search Bar (Hides 20 Crops & Scientist Section) ---
 function openFinder() {
   if (finderSection) finderSection.hidden = false;
   if (encyclopediaSection) encyclopediaSection.hidden = true;
-  if (scientistSection) scientistSection.hidden = false;
+  if (scientistSection) scientistSection.hidden = true;
 }
 
 if (cropSearchInput) {
@@ -351,10 +351,9 @@ if (cropSearchInput) {
 if (closeFinderBtn) {
   closeFinderBtn.addEventListener("click", () => {
     if (finderSection) finderSection.hidden = true;
-    if (encyclopediaSection && (!resultsSection || resultsSection.hidden)) {
-      encyclopediaSection.hidden = false;
-    }
-    if (scientistSection) scientistSection.hidden = false;
+    const showHome = !resultsSection || resultsSection.hidden;
+    if (encyclopediaSection) encyclopediaSection.hidden = !showHome;
+    if (scientistSection) scientistSection.hidden = !showHome;
   });
 }
 
@@ -613,7 +612,7 @@ if (cropForm) {
       }
       if (resultsSection) resultsSection.hidden = false;
       if (encyclopediaSection) encyclopediaSection.hidden = true;
-      if (scientistSection) scientistSection.hidden = false;
+      if (scientistSection) scientistSection.hidden = true;
 
       saveToHistory(payload, lastRecommendations);
       if (resultsSection) {
