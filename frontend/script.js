@@ -731,3 +731,22 @@ if (chatToggleBtn && chatWidget) {
 
     updateChatLanguage();
 }
+/* ===== Session Check & Logout ===== */
+(async function checkAuth() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/api/me`, { credentials: 'include' });
+        if (res.status === 401 && !window.location.pathname.endsWith('login.html')) {
+            window.location.href = '/login.html';
+        }
+    } catch (err) {
+        // Ignore when backend is offline
+    }
+})();
+
+const logoutBtn = document.getElementById('logoutBtn');
+if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+        await fetch(`${API_BASE_URL}/api/logout`, { method: 'POST', credentials: 'include' });
+        window.location.href = '/login.html';
+    });
+}
