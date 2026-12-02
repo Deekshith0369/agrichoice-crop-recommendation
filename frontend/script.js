@@ -38,6 +38,8 @@ const PRESETS = {
 
 const TRANSLATIONS = {
   en: {
+    heroTitle: "Crop Recommendation System",
+    heroSubtitle: "Smart agronomy guidance to find the best crops for your soil, season, rainfall, temperature, and pH.",
     searchPlaceholder: "Search for your suitable crop...",
     settingsBtnLabel: "Settings",
     settingsTitle: "Settings & Account",
@@ -84,6 +86,8 @@ const TRANSLATIONS = {
     errorServer: "Could not connect to server. Please try again."
   },
   kn: {
+    heroTitle: "ಬೆಳೆ ಶಿಫಾರಸು ವ್ಯವಸ್ಥೆ",
+    heroSubtitle: "ನಿಮ್ಮ ಮಣ್ಣು, ಋತು, ಮಳೆ, ತಾಪಮಾನ ಮತ್ತು pH ಆಧಾರದ ಮೇಲೆ ಉತ್ತಮ ಬೆಳೆಗಳನ್ನು ಹುಡುಕುವ ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಮಾರ್ಗದರ್ಶಿ.",
     searchPlaceholder: "ಸೂಕ್ತವಾದ ಬೆಳೆಯನ್ನು ಹುಡುಕಿ...",
     settingsBtnLabel: "ಸೆಟ್ಟಿಂಗ್ಸ್",
     settingsTitle: "ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಖಾತೆ",
@@ -130,6 +134,8 @@ const TRANSLATIONS = {
     errorServer: "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
   },
   hi: {
+    heroTitle: "फसल अनुशंसा प्रणाली",
+    heroSubtitle: "आपकी मिट्टी, मौसम, वर्षा, तापमान और pH के आधार पर सर्वोत्तम फसलें खोजने के लिए स्मार्ट कृषि मार्गदर्शन।",
     searchPlaceholder: "अपनी उपयुक्त फसल खोजें...",
     settingsBtnLabel: "सेटिंग्स",
     settingsTitle: "सेटिंग्स और खाता",
@@ -176,6 +182,8 @@ const TRANSLATIONS = {
     errorServer: "सर्वर से कनेक्ट नहीं हो सका। कृपया पुनः प्रयास करें।"
   },
   ta: {
+    heroTitle: "பயிர் பரிந்துரை அமைப்பு",
+    heroSubtitle: "உங்கள் மண், பருவம், மழை, வெப்பநிலை மற்றும் pH ஆகியவற்றின் அடிப்படையில் சிறந்த பயிர்களைக் கண்டறியும் வேளாண் வழிகாட்டி.",
     searchPlaceholder: "உங்கள் பொருத்தமான பயிரைத் தேடுங்கள்...",
     settingsBtnLabel: "அமைப்புகள்",
     settingsTitle: "அமைப்புகள் & கணக்கு",
@@ -222,6 +230,8 @@ const TRANSLATIONS = {
     errorServer: "சேவையகத்துடன் இணைக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்."
   },
   te: {
+    heroTitle: "పంట సిఫార్సు వ్యవస్థ",
+    heroSubtitle: "మీ నేల, సీజన్, వర్షపాతం, ఉష్ణోగ్రత మరియు pH ఆధారంగా ఉత్తమ పంటలను కనుగొనే స్మార్ట్ వ్యవసాయ మార్గదర్శి.",
     searchPlaceholder: "మీకు అనువైన పంటను వెతకండి...",
     settingsBtnLabel: "సెట్టింగ్స్",
     settingsTitle: "సెట్టింగ్స్ & ఖాతా",
@@ -644,6 +654,7 @@ function applyLanguage(lang) {
   if (chatInput) chatInput.placeholder = t("chatPlaceholder");
 
   const textIds = [
+    "heroTitle", "heroSubtitle",
     "settingsBtnLabel", "settingsTitle", "langLabel", "accountLabel",
     "historyBtnLabel", "switchAccountBtn", "settingsLogoutBtn",
     "historyTitle", "clearHistoryBtn", "formSubtitle", "presetsLabel",
